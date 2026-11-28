@@ -1,0 +1,9 @@
+*.pdf binary
+*.docx binary
+*.png binary
+*.wasm binary
+*.bcmap binary
+*.pfb binary
+*.ttf binary
+software/static/vendor/** -text -whitespace
+software/notices/** -text -whitespace
