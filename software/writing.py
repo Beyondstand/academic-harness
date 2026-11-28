@@ -8,7 +8,7 @@ import re
 
 TYPES = {"paper": "论文", "thesis": "学位论文", "rebuttal": "审稿回复", "proposal": "一般基金申请", "nsf": "NSF 申请", "nih": "NIH Specific Aims"}
 FIELDS = ("source", "revised", "document_type", "venue", "voice_sample", "terms", "evidence")
-NUMBER = re.compile(r"(?<![\w])[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?%?")
+NUMBER = re.compile(r"(?<![A-Za-z0-9_])[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?%?")
 CITATION = re.compile(r"\\cite\w*\{[^}]+\}|\[\d+(?:\s*[,;–-]\s*\d+)*\]|\([A-Z][^()\n]{0,70},?\s+(?:19|20)\d{2}[a-z]?\)|10\.\d{4,9}/[^\s<>]+")
 EQUATION = re.compile(r"\$\$[\s\S]*?\$\$|(?<!\$)\$(?!\$)[^$\n]+\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|^[^\n]{0,150}\b\w+\s*=\s*[^\n]+$", re.MULTILINE)
 CATALOG = (

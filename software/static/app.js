@@ -35,10 +35,10 @@ function endpoint(action = "") {
   return `/api/projects/${encodeURIComponent(state.active.id)}${action ? `/${action}` : ""}`;
 }
 
-async function request(url, body) {
+async function request(url, body, options = {}) {
   const headers = { "X-Harness-Session": session };
-  const response = await fetch(url, body === undefined ? { headers, cache: "no-store" }
-    : { method: "POST", headers: { ...headers, "Content-Type": "application/json", "X-Harness-Token": token }, body: JSON.stringify(body), cache: "no-store" });
+  const response = await fetch(url, body === undefined ? { headers, cache: "no-store", signal: options.signal }
+    : { method: "POST", headers: { ...headers, "Content-Type": "application/json", "X-Harness-Token": token }, body: JSON.stringify(body), cache: "no-store", signal: options.signal });
   const payload = await response.json().catch(() => null);
   if (!response.ok || !payload) throw new Error(payload?.error || `请求失败（${response.status}）`);
   return payload;
@@ -103,7 +103,7 @@ function headerMarkup() {
   const p = state.active;
   view.rail.innerHTML = `
     <div class="brand"><div class="brand-logo" aria-hidden="true">h<span>·</span></div>
-      <div><span class="brand-name">学术工作台</span><span class="brand-sub">ACADEMIC HARNESS / 0.3</span></div></div>
+      <div><span class="brand-name">学术工作台</span><span class="brand-sub">ACADEMIC HARNESS / 0.4</span></div></div>
     ${window.StudioUI ? StudioUI.navigation() : ""}
     <section class="rail-section" aria-label="项目列表">
       <div class="rail-heading"><span>本次会话</span><button type="button" class="rail-plus" data-action="new" aria-label="新建项目" title="新建项目">+</button></div>
@@ -351,6 +351,7 @@ function welcomeMarkup() {
 
 function homeMarkup() {
   const tools = [
+    ["reader", "文献阅读", "读原版，也读懂每一句", "划选原文，查看中文翻译、语境同义词和不同句式。", "原版 PDF · 划选翻译 · 同义改写"],
     ["research", "研究与文献", "从一个清晰的问题开始", "规划研究路线，整理文献与证据，记录每一次筛选决定。", "检索 · 双人筛选 · PRISMA"],
     ["writing", "写作优化", "让表达贴近你的研究", "审查套话与过度推断，改写后核对数值、公式和引文。", "作者语气 · 保护检查 · Word"],
     ["peer", "评审与修订", "让每一条意见都有去处", "结合稿件位置和证据，追踪审稿意见、修改与验收。", "辅助评审 · 修订矩阵 · 检查点"],
@@ -358,8 +359,8 @@ function homeMarkup() {
   ];
   return `<section class="overview-hero"><div class="overview-copy"><p class="eyebrow">ACADEMIC HARNESS</p>
     <h1 id="scene-heading" tabindex="-1">让研究的每一步，<br><span>都有依据。</span></h1>
-    <p class="overview-intro">把研究、写作与核查放在同一个工作台。<br>从眼前的任务出发，留下可核对的结果。</p>
-    <div class="overview-actions"><button class="button primary" data-studio-mode="research" type="button">开始研究</button><a class="button" href="${guideUrl}" target="_blank" rel="noopener noreferrer">查看入门教程</a></div>
+    <p class="overview-intro">从阅读原文，到研究、写作与核查。<br>从眼前的任务出发，留下可核对的结果。</p>
+    <div class="overview-actions"><button class="button primary" data-studio-mode="reader" type="button">开始读文献</button><a class="button" href="${guideUrl}" target="_blank" rel="noopener noreferrer">查看入门教程</a></div>
     <p class="overview-caption">本地处理 · 按需连接模型 · 手动导出结果</p></div>
     <div class="research-map" aria-label="研究流程：提出问题、组织证据、形成文字、复核结果"><div class="map-grid"></div>
       <div class="map-center">h<span>·</span><small>RESEARCH IN PROGRESS</small></div>
@@ -373,6 +374,7 @@ function homeMarkup() {
 }
 
 function render({ focus = false } = {}) {
+  window.ReaderUI?.unmount();
   state.resize?.disconnect();
   state.resize = null;
   headerMarkup();
@@ -383,6 +385,7 @@ function render({ focus = false } = {}) {
   view.main.querySelectorAll("form").forEach(form => form.autocomplete = "off");
   view.workspace.setAttribute("aria-busy", String(state.busy));
   setupChart();
+  if (state.mode === "reader" && !state.stopped) ReaderUI.mount();
   if (focus) {
     window.scrollTo({ top: 0, behavior: "instant" });
     view.main.querySelector("#scene-heading")?.focus({ preventScroll: true });
@@ -522,6 +525,7 @@ function newDialog() {
 }
 
 function assistDialog() {
+  if (state.mode === "reader") return ReaderUI.settingsDialog();
   if (state.mode !== "numeric") {
     if (state.mode === "writing") return StudioUI.modelDialog("writing/rewrite");
     const family = state.mode === "peer" ? "peer" : "research";
@@ -544,7 +548,7 @@ async function aboutDialog() {
   const text = () => `<p>0.3 版使用临时会话。项目、原稿、附件、版本和计算结果仅在内存中处理，不写入项目文件、浏览器存储或内容日志。刷新、清空、正常关闭页面或退出后会移除本次内容；异常关闭时，失联超过 2 分钟自动清空。</p>
     <p>导出文件由你自行保存。运行库缓存只包含程序和依赖。旧版已有数据不会被读取或自动删除。</p>
     <p>主动请求模型时，相关内容发往配置的服务；Crossref 仅接收主动检索词或 DOI。外部服务按其自身政策处理请求。</p>
-    <p>可使用数值复现、研究与文献、写作优化、评审与修订四个工作区。</p>
+    <p>可使用文献阅读、数值复现、研究与文献、写作优化、评审与修订五个工作区。阅读器只发送选中文字与指定术语，阅读密钥仅在本次会话内存中用于连续划选。</p>
     <p>写作优化改编自 Academic Humanizer（MIT）。研究工作流基于 Academic Research Skills by Cheng-I Wu（CC-BY-NC 4.0）。模型辅助需要配置服务，稿件和来源请作者核对。</p>
     <p><a href="https://github.com/AIScientists-Dev/academic-humanizer" target="_blank" rel="noopener noreferrer">Academic Humanizer 来源</a> · <a href="https://github.com/Imbad0202/academic-research-skills" target="_blank" rel="noopener noreferrer">Academic Research Skills 来源</a></p>
     <div class="form-actions">${button("退出工作台", "shutdown", "ghost")}${button("完成", "close", "primary")}</div>`;
@@ -792,6 +796,7 @@ function purgeSession() {
   state.drafts.clear(); state.active = null; state.projects = []; state.chart = null;
   state.resize?.disconnect(); state.resize = null;
   window.StudioUI?.clearSession();
+  window.ReaderUI?.clearSession();
   view.main.replaceChildren(); view.dialog.replaceChildren(); view.rail.replaceChildren(); view.masthead.replaceChildren();
   clearTimeout(state.noticeTimer); view.notification.textContent = ""; view.notification.hidden = true;
 }

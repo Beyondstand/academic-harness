@@ -27,7 +27,7 @@ from model_assist import ask_model
 import scholar
 
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 APP_ROOT = Path(__file__).resolve().parent
 MAX_BODY = 18 * 1024 * 1024
 ID = re.compile(r"[a-f0-9]{32}\Z")
@@ -36,7 +36,8 @@ ASSESSMENT_KEYS = ("question", "prior", "notes", "direction")
 REVIEW_KEYS = ("claims", "summary")
 ASSETS = {"app.js": "text/javascript; charset=utf-8", "styles.css": "text/css; charset=utf-8",
           "studio.js": "text/javascript; charset=utf-8", "studio.css": "text/css; charset=utf-8",
-          "theme.css": "text/css; charset=utf-8"}
+          "theme.css": "text/css; charset=utf-8", "reader.js": "text/javascript; charset=utf-8",
+          "reader.css": "text/css; charset=utf-8"}
 DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
 
@@ -251,6 +252,7 @@ class HarnessServer(ThreadingHTTPServer):
         self.hosts = {f"127.0.0.1:{bound_port}", f"localhost:{bound_port}"}
         self.origins = {f"http://{host}" for host in self.hosts}
         self.closed = threading.Event()
+        self.reader_slots = threading.BoundedSemaphore(2)
         threading.Thread(target=self.expire_session, daemon=True).start()
 
     def expire_session(self):
@@ -276,7 +278,7 @@ class RequestHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
-        self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+        self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
         if filename:
             self.send_header("Content-Disposition", f"attachment; filename*=UTF-8''{quote(filename, safe='')}")
         self.end_headers()
@@ -319,8 +321,20 @@ class RequestHandler(BaseHTTPRequestHandler):
             self.send_data(html.encode("utf-8"), "text/html; charset=utf-8")
         elif not mutate and path.startswith("/static/") and (name := path[8:]) in ASSETS:
             self.send_data((APP_ROOT / "static" / name).read_bytes(), ASSETS[name])
+        elif not mutate and path.startswith("/static/vendor/"):
+            name = path[len("/static/vendor/"):]
+            base = (APP_ROOT / "static/vendor").resolve()
+            file = (base / name).resolve()
+            media = {".mjs": "text/javascript; charset=utf-8", ".js": "text/javascript; charset=utf-8",
+                     ".css": "text/css; charset=utf-8", ".wasm": "application/wasm", ".bcmap": "application/octet-stream",
+                     ".ttf": "font/ttf", ".pfb": "application/octet-stream", ".bin": "application/octet-stream"}
+            if not file.is_relative_to(base) or not file.is_file() or file.suffix not in media:
+                raise FileNotFoundError(path)
+            self.send_data(file.read_bytes(), media[file.suffix])
         elif not mutate and path == "/api/status":
             self.send_json({"version": VERSION, "storage": "memory", "retention": "session-only", "idle_clear_seconds": 120})
+        elif not mutate and path == "/api/reader/example":
+            self.send_data((APP_ROOT / "sample/reader-demo.pdf").read_bytes(), "application/pdf")
         elif mutate and path == "/api/session/leave":
             self.request_json()
             projects.clear()
@@ -329,6 +343,21 @@ class RequestHandler(BaseHTTPRequestHandler):
             self.request_json()
             projects.last_seen = time.monotonic()
             self.send_json({"active": True})
+        elif mutate and path == "/api/reader/analyze":
+            data = self.request_json()
+            with projects.lock:
+                current_session = projects.session
+            if not self.server.reader_slots.acquire(blocking=False):
+                raise ValueError("上一段文字仍在处理，请稍后再试。")
+            try:
+                from reader import analyze
+                result = analyze(data)
+                with projects.lock:
+                    if current_session != projects.session:
+                        raise ValueError("本次会话已清空，旧的阅读结果已丢弃。")
+                self.send_json(result)
+            finally:
+                self.server.reader_slots.release()
         elif mutate and path == "/api/shutdown":
             self.request_json()
             projects.clear()
@@ -378,16 +407,22 @@ class RequestHandler(BaseHTTPRequestHandler):
             self.send_json({"error": "没有找到该项目或资源。"}, status=HTTPStatus.NOT_FOUND)
         except (ValueError, UnicodeError) as err:
             self.send_json({"error": str(err)}, status=HTTPStatus.BAD_REQUEST)
-        except (BrokenPipeError, ConnectionResetError):
+        except ConnectionError:
             pass
         except Exception:
             self.send_json({"error": "本地操作失败，请检查输入格式后重试。"}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
 
     def do_GET(self):
-        self.dispatch(False)
+        try:
+            self.dispatch(False)
+        except ConnectionError:
+            pass
 
     def do_POST(self):
-        self.dispatch(True)
+        try:
+            self.dispatch(True)
+        except ConnectionError:
+            pass
 
 
 def main():

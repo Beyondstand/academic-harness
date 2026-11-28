@@ -1,11 +1,13 @@
 # Verification
 
-Install software/requirements.txt into the Python environment first. From the repository root:
+Install software/requirements.txt into the test Python environment. From the repository root:
 
 ```text
 python -B tests/privacy_checks.py
-python -B tests/api_smoke_v03.py
-python -B tests/studio_smoke_v03.py --docs-out scratch/reports --live-crossref
+python -B tests/reader_checks.py
+python -B tests/reader_http_checks.py
+python -B tests/api_smoke.py
+python -B tests/studio_smoke.py --docs-out scratch/reports --live-crossref
 ```
 
-The browser smoke check needs Node.js, Playwright and Microsoft Edge: `node tests/browser_smoke_v03.js`. An optional executable path tests the Windows release. Mock models validate routing and constraints, not generation quality. Live Crossref is used only when explicitly selected. Tests may write their own inputs, downloaded reports and runtime caches in test directories; these are separate from application storage.
+Browser checks need Node.js, Playwright and Microsoft Edge: `node tests/reader_browser.js` and `node tests/browser_smoke.js`. An optional executable path tests the Windows release. HARNESS_PYTHON can select the source interpreter; PLAYWRIGHT_MODULE can select a preinstalled Playwright module. Reader fixtures are synthetic. Mock models verify routing, protection and selected-only requests, not real translation quality. Tests may write their own fixtures, downloaded reports, screenshots and runtime caches; this is separate from application storage.

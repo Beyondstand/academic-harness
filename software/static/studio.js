@@ -1,7 +1,7 @@
 "use strict";
 
 window.StudioUI = (() => {
-  const names = { home: "总览", research: "研究与文献", writing: "写作优化", peer: "评审与修订", numeric: "数值复现" };
+  const names = { home: "总览", reader: "文献阅读", research: "研究与文献", writing: "写作优化", peer: "评审与修订", numeric: "数值复现" };
   const local = new Map();
   let currentCredentials = null;
   const key = () => `${state.active?.id}:${state.mode}`;
@@ -22,6 +22,7 @@ window.StudioUI = (() => {
   function icon(id) {
     const paths = { home: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
       research: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5Zm0 13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 11h5"/>',
+      reader: '<path d="M12 5v16M12 5C9 2 5 2 2 4v15c3-2 7-2 10 2 3-4 7-4 10-2V4c-3-2-7-2-10 1Z"/>',
       writing: '<path d="m15 4 5 5-11 11-6 1 1-6ZM12 7l5 5M16 3l1-1 5 5-1 1"/>',
       peer: '<path d="M20 11v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9M8 11l4 4L22 5"/>',
       numeric: '<path d="M3 3v18h18M6 16c4 0 4-11 8-11s3 8 7 8"/>' };
@@ -173,6 +174,7 @@ window.StudioUI = (() => {
   }
 
   function page(mode) {
+    if (mode === "reader") return ReaderUI.page();
     return ({ writing: writingPage, research: researchPage, peer: peerPage }[mode])();
   }
 

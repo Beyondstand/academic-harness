@@ -1,0 +1,5 @@
+PDF.js / pdfjs-dist 6.5.438 (Mozilla, Apache-2.0): https://github.com/mozilla/pdf.js
+docx-preview 0.4.1 (Volodymyr Baydalka, Apache-2.0): https://github.com/VolodymyrBaydalka/docxjs
+JSZip 3.10.2 (Stuart Knightley and contributors, MIT selected): https://github.com/Stuk/jszip
+PDF.js cmaps, fonts and wasm dependencies include their license files alongside the assets.
+All libraries and assets are bundled locally. No CDN is contacted when opening literature.

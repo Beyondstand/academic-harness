@@ -1,6 +1,6 @@
 # 学术工作台 Academic Harness
 
-Windows 学术研究工作台，提供研究与文献、写作优化、评审修订和标量数值复现。0.3 使用内存临时会话，输入与附件不持久保存；需要保留的结果由用户主动导出。
+Windows 学术研究工作台，提供原版文献阅读、划选翻译与同义改写、研究与文献、写作优化、评审修订和标量数值复现。0.4 使用内存临时会话，输入与附件不持久保存；需要保留的结果由用户主动导出。
 
 - [在线使用教程](https://beyondstand.github.io/academic-harness/)
 - [下载 Windows 软件](https://github.com/Beyondstand/academic-harness/releases/latest)
@@ -11,7 +11,7 @@ Windows 学术研究工作台，提供研究与文献、写作优化、评审修
 
 需要 Python 3.12 或更新版本。在 `software` 中安装 `requirements.txt`，然后运行 `python -B app.py`。本机浏览器会自动打开工作台。
 
-程序支持 OpenAI 兼容服务。自动改写、研究生成和辅助评审需要配置服务，本地规则检查、筛选、数值计算和导出可独立使用。
+程序支持 OpenAI 兼容服务。划选翻译、同义词、句式改写、研究生成和辅助评审需要配置服务，本地规则检查、筛选、数值计算和导出可独立使用。
 
 ## 内容处理
 
@@ -24,3 +24,7 @@ Windows 学术研究工作台，提供研究与文献、写作优化、评审修
 ## 来源与范围
 
 写作方法改编自 AIScientists-Dev 的 Academic Humanizer（MIT）。研究工作流基于 Academic Research Skills by Cheng-I Wu（CC-BY-NC 4.0），改编内容限非商业使用。完整许可见 notices。原仓库完整多代理编排和跨模型独立裁判尚未移植，模型结果仍需作者核查。
+
+## 文献阅读
+
+PDF 用本地 PDF.js 保留原页面与文字层；DOCX 用本地 docx-preview 显示排版预览；TXT/Markdown 保留原始文字。文件仅在浏览器内存中处理，阅读分析接口只接收选文与指定术语。扫描 PDF 需先 OCR。阅读密钥只在本次会话内存中用于自动请求。

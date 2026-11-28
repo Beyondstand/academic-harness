@@ -1,0 +1,3 @@
+The method improves prediction accuracy by 12% [1].
+
+UNSELECTED_DOCUMENT_CONTENT_MUST_STAY_LOCAL
