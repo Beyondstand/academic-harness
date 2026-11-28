@@ -4,7 +4,8 @@ window.ReaderUI = (() => {
   const R = { file: null, type: "", pdf: null, loading: null, page: 1, pages: 1, zoom: 1,
     selection: "", location: "", result: null, tab: "translation", terms: "", settings: null, auto: true,
     root: null, shadow: null, pageTask: null, textTask: null, renderEpoch: 0, analyzeEpoch: 0,
-    controller: null, selecting: false, timer: null, resize: null, size: 0, fileError: "", analyzing: false };
+    controller: null, selecting: false, timer: null, resize: null, size: 0, fileError: "", analyzing: false,
+    ready: false, find: ReaderTools.createSearch(), split: .61, dragPointer: null, dragHandle: null };
   let pdfModule;
   const scriptPromises = new Map();
   const $ = selector => R.root?.querySelector(selector);
@@ -14,12 +15,13 @@ window.ReaderUI = (() => {
     return `<section class="reader-workspace" id="reader-workspace">
       <div class="reader-heading"><div><p class="eyebrow">READ · UNDERSTAND · REPHRASE</p><h1 id="scene-heading" tabindex="-1">文献阅读</h1><p>左侧阅读原文，划选一段，右侧理解与改写。</p></div>
         <div class="reader-heading-actions"><button class="button" type="button" data-reader-action="settings">模型设置</button><label class="button primary reader-upload">打开文献<input id="reader-file" type="file" accept=".pdf,.docx,.txt,.md" hidden></label></div></div>
-      <div class="reader-grid"><section class="reader-paper-panel" aria-label="原版文献">
-        <div class="reader-paper-bar"><div class="reader-file-name"><span class="reader-file-icon" aria-hidden="true">▤</span><div><strong id="reader-filename">尚未打开文献</strong><span id="reader-filemeta">PDF · DOCX · TXT · Markdown</span></div></div><button class="button tiny ghost" type="button" data-reader-action="close-file" id="reader-close" hidden>关闭文献</button></div>
+      <div class="reader-grid"><section class="reader-paper-panel" id="reader-original-panel" aria-label="原版文献">
+        <div class="reader-paper-bar"><div class="reader-file-name"><span class="reader-file-icon" aria-hidden="true">▤</span><div><strong id="reader-filename">尚未打开文献</strong><span id="reader-filemeta">PDF · DOCX · TXT · Markdown</span></div></div><div class="reader-paper-actions"><button class="button tiny ghost" type="button" data-reader-action="find-toggle" id="reader-find-toggle" aria-expanded="false" aria-controls="reader-find" hidden>全文搜索</button><button class="button tiny ghost" type="button" data-reader-action="close-file" id="reader-close" hidden>关闭文献</button></div></div>
+        <section class="reader-find" id="reader-find" aria-label="原文全文搜索" hidden><form data-reader-find autocomplete="off"><div class="reader-find-input"><input type="search" id="reader-query" maxlength="200" placeholder="查找原文中的词语或句子" aria-label="全文搜索关键词" value="${html(R.find.query)}"><button class="button tiny" type="submit" id="reader-find-submit">查找</button><button class="button tiny ghost" type="button" data-reader-action="find-close" aria-label="收起全文搜索">收起</button></div><div class="reader-find-options"><label><input type="checkbox" id="reader-find-case" ${R.find.caseSensitive ? "checked" : ""}>区分大小写</label><label><input type="checkbox" id="reader-find-word" ${R.find.wholeWord ? "checked" : ""}>英文全词</label><button type="button" data-reader-action="find-stop" id="reader-find-stop" hidden>停止搜索</button></div></form><div class="reader-find-status"><span id="reader-find-status" role="status" aria-live="polite"></span><div><button class="button tiny" type="button" data-reader-action="find-prev" id="reader-find-prev" disabled>上一处</button><button class="button tiny" type="button" data-reader-action="find-next" id="reader-find-next" disabled>下一处</button></div></div><details class="reader-find-results" id="reader-find-results" hidden><summary id="reader-find-summary">匹配位置</summary><div id="reader-find-list"></div></details></section>
         <div class="reader-page-tools" id="reader-page-tools" hidden><button type="button" class="button tiny" data-reader-action="prev" aria-label="上一页">上一页</button><label>页码 <input id="reader-page-number" type="number" min="1" value="1" aria-label="文献页码"></label><span id="reader-page-count"></span><button type="button" class="button tiny" data-reader-action="next" aria-label="下一页">下一页</button><select id="reader-zoom" aria-label="文献缩放"><option value="0.8">适宽 80%</option><option value="1" selected>适合宽度</option><option value="1.25">适宽 125%</option><option value="1.5">适宽 150%</option><option value="2">适宽 200%</option></select></div>
         <div class="reader-document" id="reader-document" tabindex="0" aria-label="原文阅读区域"></div>
         <p id="reader-document-note" class="reader-document-note">文献在浏览器内存中打开。仅选中文字会在分析时发送到模型。</p>
-      </section><aside class="reader-analysis-panel" aria-label="选文翻译与改写">
+      </section><div class="reader-splitter" id="reader-splitter" role="separator" aria-label="调整原文与译文宽度" aria-orientation="vertical" aria-valuemin="32" aria-valuemax="76" aria-valuenow="61" aria-controls="reader-original-panel reader-analysis-panel" tabindex="0" title="拖动调整左右宽度；双击或按 Home 恢复默认"></div><aside class="reader-analysis-panel" id="reader-analysis-panel" aria-label="选文翻译与改写">
         <div class="reader-analysis-head"><div><span class="reader-analysis-kicker">阅读助手</span><h2>选中，即可理解</h2></div><label class="reader-auto"><input type="checkbox" id="reader-auto" checked>划选后自动分析</label></div>
         <div class="reader-connection" id="reader-connection"></div>
         <div class="reader-analysis-content" id="reader-analysis-content"></div>
@@ -35,6 +37,12 @@ window.ReaderUI = (() => {
     $("#reader-filename").textContent = R.file?.name || "尚未打开文献";
     $("#reader-filemeta").textContent = R.file ? `${R.type.toUpperCase()} · ${(R.file.size / 1048576).toFixed(1)} MB · 本次会话` : "PDF · DOCX · TXT · Markdown";
     $("#reader-close").hidden = !R.file;
+    $("#reader-find-toggle").hidden = !R.file;
+    $("#reader-find-toggle").setAttribute("aria-expanded", String(R.find.open));
+    $("#reader-find").hidden = !R.file || !R.find.open;
+    $("#reader-find-submit").disabled = !R.ready;
+    $("#reader-find-case").checked = R.find.caseSensitive;
+    $("#reader-find-word").checked = R.find.wholeWord;
     $("#reader-page-tools").hidden = R.type !== "pdf" || !R.pdf;
     $("#reader-page-number").value = R.page;
     $("#reader-page-number").max = R.pages;
@@ -46,6 +54,7 @@ window.ReaderUI = (() => {
     $("#reader-connection").innerHTML = R.settings
       ? `<span>已连接 <strong>${html(R.settings.model)}</strong> · 仅发送选文</span><button type="button" data-reader-action="settings">修改</button>`
       : `<span>配置模型服务后，划选即可分析。</span><button type="button" data-reader-action="settings">配置模型</button>`;
+    updateFindStatus();
   }
 
   function resultContent() {
@@ -97,13 +106,14 @@ window.ReaderUI = (() => {
     const type = file.name.split(".").pop().toLowerCase();
     if (!["pdf", "docx", "txt", "md"].includes(type)) return notify("请使用 PDF、DOCX、TXT 或 Markdown 文献。", "error");
     if (file.size > 25 * 1048576 || !file.size) return notify("请选择非空且不超过 25 MB 的文献文件。", "error");
-    closeFile(); R.file = file; R.type = type; R.fileError = "";
+    closeFile(); R.file = file; R.type = type; R.fileError = ""; R.find.open = true;
     updateHeader(); resultContent();
     await showFile();
   }
 
   async function showFile() {
     if (!R.file || !R.root) return;
+    R.ready = false; updateHeader();
     const file = R.file, epoch = ++R.renderEpoch;
     const target = $("#reader-document");
     target.innerHTML = '<div class="reader-loading" role="status">正在打开原文…</div>';
@@ -146,10 +156,14 @@ window.ReaderUI = (() => {
         target.innerHTML = `<article class="reader-text-original">${html(text)}</article>`;
         $("#reader-document-note").textContent = "显示文件原始文字，保留换行。Markdown 按原始文本显示。";
       }
+      R.ready = true;
       updateHeader();
+      if (R.find.query && !R.find.searchedQuery) runFind();
+      else paintFindMarks(false);
     } catch (error) {
       if (epoch !== R.renderEpoch) return;
       R.fileError = error.name === "PasswordException" ? "文献已加密，请先用原软件解除密码后再打开。" : "文献无法打开，请检查文件是否完整或改用 PDF。";
+      R.ready = false; updateHeader();
       target.innerHTML = `<div class="reader-empty"><h2>未能打开文献</h2><p>${html(R.fileError)}</p><label class="button reader-upload">选择其他文件<input type="file" data-reader-upload accept=".pdf,.docx,.txt,.md" hidden></label></div>`;
       notify(R.fileError, "error");
     }
@@ -158,7 +172,8 @@ window.ReaderUI = (() => {
   async function renderPdf(epoch = ++R.renderEpoch) {
     if (!R.pdf || !R.root) return;
     R.pageTask?.cancel(); R.textTask?.cancel();
-    const page = await R.pdf.getPage(R.page);
+    const number = R.page;
+    const page = await R.pdf.getPage(number);
     if (epoch !== R.renderEpoch || !R.root) return;
     const target = $("#reader-document"), base = page.getViewport({ scale: 1 });
     const available = Math.max(250, target.clientWidth - 40);
@@ -166,6 +181,7 @@ window.ReaderUI = (() => {
     const viewport = page.getViewport({ scale });
     if (viewport.width > 10000 || viewport.height > 20000 || !Number.isFinite(viewport.height)) throw new Error("页面尺寸超出当前阅读范围。");
     const paper = document.createElement("div"); paper.className = "reader-pdf-page";
+    paper.dataset.page = String(number); paper.dataset.ready = "false";
     paper.style.width = `${viewport.width}px`; paper.style.height = `${viewport.height}px`;
     paper.style.setProperty("--total-scale-factor", String(viewport.scale * viewport.userUnit));
     paper.style.setProperty("--scale-round-x", "1px"); paper.style.setProperty("--scale-round-y", "1px");
@@ -178,14 +194,196 @@ window.ReaderUI = (() => {
     R.pageTask = page.render({ canvasContext: canvas.getContext("2d"), viewport, transform: [output, 0, 0, output, 0, 0] });
     const text = await page.getTextContent();
     if (epoch !== R.renderEpoch) return;
+    ReaderTools.cacheText(R.find, number, ReaderTools.pdfText(text.items));
     const library = await pdfLibrary();
     R.textTask = new library.TextLayer({ textContentSource: text, container: layer, viewport });
     await Promise.all([R.pageTask.promise, R.textTask.render()]);
     if (epoch !== R.renderEpoch) return;
+    paper.dataset.ready = "true";
+    R.ready = true;
     $("#reader-document-note").textContent = text.items.some(item => item.str?.trim())
       ? "PDF 原版排版 · 拖动选中文字即可分析。公式、跨栏文字请对照原文核对选取范围。"
       : "本页没有可选文字，可能为扫描页。请先 OCR，或在右侧粘贴原文片段。";
     updateHeader();
+    paintFindMarks(false);
+    if (R.find.query && !R.find.searchedQuery && !R.find.busy) runFind();
+  }
+
+  function clearFindMarks() { $("#reader-document .reader-find-layer")?.remove(); }
+
+  function cancelFind() {
+    const search = R.find;
+    ++search.epoch; ++search.navEpoch;
+    if (search.busy) search.stopped = true;
+    search.busy = false; clearTimeout(R.findTimer);
+  }
+
+  function updateFindStatus() {
+    if (!R.root) return;
+    const search = R.find, status = $("#reader-find-status");
+    let message = "Ctrl+F 查找本篇原文，不调用模型。";
+    if (search.error) message = search.error;
+    else if (search.busy) message = `正在搜索 ${search.processed}/${search.total} 页，找到 ${search.count} 处…`;
+    else if (search.stopped) message = `已停止：已搜索 ${search.processed}/${search.total} 页，找到 ${search.count} 处。`;
+    else if (search.complete && !search.count) message = search.emptyPages === search.total
+      ? "没有可搜索文字；扫描页需先 OCR。" : "没有找到匹配文字。";
+    else if (search.count) message = `${search.current + 1}/${search.matches.length} 处${search.count > search.matches.length ? `（共 ${search.count} 处，仅定位前 ${search.matches.length} 处）` : ""}`;
+    else if (search.query) message = "正在准备查找…";
+    status.textContent = message;
+    $("#reader-find-stop").hidden = !search.busy;
+    $("#reader-find-prev").disabled = $("#reader-find-next").disabled = !search.matches.length;
+    $("#reader-find-results").hidden = !search.matches.length;
+    $("#reader-find-summary").textContent = `匹配位置 · ${search.count} 处`;
+    const first = search.matches.length > 200 ? Math.max(0, Math.min(search.current - 40, search.matches.length - 200)) : 0;
+    const focused = document.activeElement?.dataset.readerAction === "find-result" ? document.activeElement.dataset.index : null;
+    $("#reader-find-list").innerHTML = search.matches.slice(first, first + 200).map((match, offset) => {
+      const index = first + offset;
+      return `<button type="button" data-reader-action="find-result" data-index="${index}" ${index === search.current ? 'aria-current="true"' : ""}><span>${index + 1} · ${match.page ? `第 ${match.page} 页` : "原文"}</span><small>${html(match.before)}<mark>${html(match.text)}</mark>${html(match.after)}</small></button>`;
+    }).join("");
+    if (focused !== null) $(`[data-reader-action=find-result][data-index="${focused}"]`)?.focus({ preventScroll: true });
+  }
+
+  function domText() {
+    const root = R.type === "pdf" ? $(".textLayer") : R.type === "docx" ? R.shadow : $(".reader-text-original");
+    if (!root) return { text: "", nodes: [] };
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+      acceptNode(node) {
+        return node.nodeType === 1 && node.matches("style,script,noscript,[hidden],.reader-find-layer")
+          ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    const parts = [], nodes = [];
+    let node, length = 0;
+    while ((node = walker.nextNode())) {
+      if (node.nodeType === 1) {
+        if (/^(BR|P|H[1-6]|DIV|SECTION|LI|TR|TD|TH)$/.test(node.tagName)) { parts.push("\n"); length++; }
+      } else if (node.data) {
+        nodes.push({ node, start: length, end: length + node.data.length });
+        parts.push(node.data); length += node.data.length;
+      }
+    }
+    return { text: parts.join(""), nodes };
+  }
+
+  async function runFind() {
+    cancelFind(); clearFindMarks();
+    const search = R.find, file = R.file, pdf = R.pdf;
+    search.query = ($("#reader-query")?.value ?? search.query).trim();
+    Object.assign(search, { matches: [], count: 0, current: -1, processed: 0, total: pdf ? R.pages : 1,
+      complete: false, stopped: false, error: "", emptyPages: 0, searchedQuery: "" });
+    if (!search.query) { updateFindStatus(); return; }
+    if (!R.ready || !file) { search.error = "文献仍在打开，请稍后查找。"; updateFindStatus(); return; }
+    const epoch = search.epoch, options = { caseSensitive: search.caseSensitive, wholeWord: search.wholeWord };
+    const valid = () => R.find === search && search.epoch === epoch && R.file === file;
+    search.busy = true; search.searchedQuery = search.query; updateFindStatus();
+    try {
+      for (let number = 1; number <= search.total; number++) {
+        if (!valid()) return;
+        let text;
+        if (pdf) {
+          text = search.cache.get(number);
+          if (text === undefined) {
+            const page = await pdf.getPage(number), content = await page.getTextContent();
+            if (!valid()) return;
+            text = ReaderTools.pdfText(content.items); ReaderTools.cacheText(search, number, text);
+          }
+        } else text = domText().text;
+        if (!text.trim()) search.emptyPages++;
+        const found = ReaderTools.findMatches(text, search.query, options, Math.max(0, 2000 - search.matches.length));
+        search.count += found.count;
+        search.matches.push(...found.matches.map(match => ({ ...match, page: pdf ? number : null })));
+        search.processed = number;
+        if (search.current < 0 && search.matches.length) search.current = 0;
+        updateFindStatus();
+        if (number % 8 === 0) await new Promise(resolve => setTimeout(resolve, 0));
+      }
+      if (!valid()) return;
+      search.busy = false; search.complete = true; updateFindStatus();
+      if (search.matches.length && R.root) await goFind(0);
+    } catch {
+      if (!valid()) return;
+      search.busy = false; search.error = "搜索未能完成，已保留找到的位置。请重新查找或重新打开文献。";
+      updateFindStatus();
+    }
+  }
+
+  async function goFind(index) {
+    const search = R.find;
+    if (!search.matches.length) return;
+    const serial = ++search.navEpoch;
+    search.current = (index + search.matches.length) % search.matches.length;
+    const match = search.matches[search.current]; updateFindStatus();
+    if (match.page && (R.page !== match.page || !$(".reader-pdf-page[data-ready=true]") || Number($(".reader-pdf-page")?.dataset.page) !== match.page))
+      await changePage(match.page, true);
+    if (R.find === search && serial === search.navEpoch && R.root) paintFindMarks(true);
+  }
+
+  function paintFindMarks(scroll = false) {
+    clearFindMarks();
+    if (!R.root || !R.find.open || !R.find.matches.length || !R.find.searchedQuery) return;
+    const search = R.find, target = $("#reader-document"), snapshot = domText();
+    const active = search.matches[search.current];
+    const ordinal = active && (!active.page || active.page === R.page) ? active.ordinal : -1;
+    const found = ReaderTools.findMatches(snapshot.text, search.searchedQuery, search, Math.max(500, ordinal + 1)).matches;
+    if (!snapshot.nodes.length || !found.length) return;
+    const overlay = document.createElement("div"); overlay.className = "reader-find-layer"; overlay.setAttribute("aria-hidden", "true");
+    const container = target.getBoundingClientRect();
+    let activeRect;
+    function nodeAt(offset, end) {
+      let low = 0, high = snapshot.nodes.length;
+      while (low < high) {
+        const middle = (low + high) >>> 1;
+        if (snapshot.nodes[middle].end < offset || (!end && snapshot.nodes[middle].end === offset)) low = middle + 1;
+        else high = middle;
+      }
+      const value = snapshot.nodes[Math.min(low, snapshot.nodes.length - 1)];
+      return { node: value.node, offset: Math.max(0, Math.min(value.node.length, offset - value.start)) };
+    }
+    for (const match of found) {
+      const begin = nodeAt(match.start, false), end = nodeAt(match.end, true), range = document.createRange();
+      range.setStart(begin.node, begin.offset); range.setEnd(end.node, end.offset);
+      const distinct = new Set();
+      for (const rect of range.getClientRects()) {
+        if (rect.width < 1 || rect.height < 1) continue;
+        const key = [rect.x, rect.y, rect.width, rect.height].map(value => Math.round(value)).join(":");
+        if (distinct.has(key)) continue; distinct.add(key);
+        const mark = document.createElement("span"); mark.className = "reader-find-mark" + (match.ordinal === ordinal ? " current" : "");
+        const left = rect.left - container.left + target.scrollLeft, top = rect.top - container.top + target.scrollTop;
+        Object.assign(mark.style, { left: `${left}px`, top: `${top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
+        overlay.append(mark);
+        if (match.ordinal === ordinal && !activeRect) activeRect = { left, top, width: rect.width, height: rect.height };
+      }
+    }
+    target.append(overlay);
+    if (scroll && activeRect) target.scrollTo({ top: Math.max(0, activeRect.top - 80),
+      left: Math.max(0, activeRect.left - Math.max(30, (target.clientWidth - activeRect.width) / 2)), behavior: "instant" });
+  }
+
+  function toggleFind(open, focus = true) {
+    if (!R.file) return;
+    R.find.open = open; updateHeader();
+    if (open) { paintFindMarks(false); if (focus) { $("#reader-query").focus(); $("#reader-query").select(); } }
+    else { cancelFind(); clearFindMarks(); $("#reader-find-toggle").focus(); }
+  }
+
+  function applySplit(value) {
+    if (!R.root) return;
+    const handle = $("#reader-splitter"), grid = $(".reader-grid");
+    if (getComputedStyle(handle).display === "none") return;
+    const width = Math.max(1, grid.clientWidth - 26);
+    const minimum = Math.max(.32, 340 / width), maximum = Math.min(.76, 1 - 320 / width);
+    R.split = minimum <= maximum ? Math.max(minimum, Math.min(maximum, value)) : .5;
+    grid.style.setProperty("--reader-left", `${R.split * 100}fr`);
+    grid.style.setProperty("--reader-right", `${(1 - R.split) * 100}fr`);
+    handle.setAttribute("aria-valuemin", String(Math.round(minimum * 100)));
+    handle.setAttribute("aria-valuemax", String(Math.round(maximum * 100)));
+    handle.setAttribute("aria-valuenow", String(Math.round(R.split * 100)));
+    handle.setAttribute("aria-valuetext", `原文 ${Math.round(R.split * 100)}%，译文 ${Math.round((1 - R.split) * 100)}%`);
+  }
+
+  function stopSplit() {
+    if (R.dragHandle?.hasPointerCapture(R.dragPointer)) R.dragHandle.releasePointerCapture(R.dragPointer);
+    R.dragPointer = null; R.dragHandle = null; document.body.classList.remove("reader-resizing");
   }
 
   function cancelAnalysis() {
@@ -202,7 +400,7 @@ window.ReaderUI = (() => {
   }
 
   function selectionFromDocument() {
-    if (!R.root || state.mode !== "reader" || R.selecting) return;
+    if (!R.root || state.mode !== "reader" || R.selecting || R.dragPointer !== null) return;
     const selection = R.shadow?.getSelection?.() || window.getSelection();
     if (!selection || selection.isCollapsed || !selection.rangeCount) return;
     const anchor = selection.anchorNode, focus = selection.focusNode, target = $("#reader-document");
@@ -259,45 +457,54 @@ window.ReaderUI = (() => {
   }
 
   function closeFile() {
+    stopSplit(); cancelFind(); R.find.cache.clear(); R.find.matches = []; R.find = ReaderTools.createSearch();
+    if (R.root) $("#reader-query").value = "";
     cancelAnalysis(); ++R.renderEpoch; R.pageTask?.cancel(); R.textTask?.cancel();
     const document = R.loading || R.pdf;
     if (document) Promise.resolve(document.destroy()).catch(() => {});
     R.root?.querySelectorAll('input[type="file"]').forEach(input => { input.value = ""; });
     window.getSelection()?.removeAllRanges();
-    Object.assign(R, { file: null, type: "", pdf: null, loading: null, shadow: null, page: 1, pages: 1, zoom: 1, selection: "", location: "", result: null, fileError: "", pageTask: null, textTask: null });
+    Object.assign(R, { file: null, type: "", pdf: null, loading: null, shadow: null, page: 1, pages: 1, zoom: 1, selection: "", location: "", result: null, fileError: "", pageTask: null, textTask: null, ready: false });
     if (R.root) { updateHeader(); idleDocument(); resultContent(); }
   }
 
-  async function changePage(page) {
+  async function changePage(page, force = false) {
     const value = Math.min(R.pages, Math.max(1, Math.trunc(Number(page)) || 1));
-    if (!R.pdf || value === R.page) return;
+    if (!R.pdf || (value === R.page && !force)) return;
     R.page = value; updateHeader();
-    try { await renderPdf(); $("#reader-document").scrollTo(0, 0); }
+    try { $("#reader-document").scrollTo(0, 0); await renderPdf(); }
     catch (error) { if (error.name !== "RenderingCancelledException") notify("页面未能显示，请重新选择页码。", "error"); }
   }
 
   function mount() {
     R.root = document.querySelector("#reader-workspace");
+    applySplit(R.split);
     updateHeader(); resultContent();
     if (R.file) showFile(); else idleDocument();
     const target = $("#reader-document");
     R.size = target.clientWidth;
     R.resize = new ResizeObserver(() => {
+      applySplit(R.split);
       const size = target.clientWidth;
       if (Math.abs(size - R.size) < 10) return;
       R.size = size;
       clearTimeout(R.resizeTimer);
-      R.resizeTimer = setTimeout(() => { if (R.root && R.pdf) renderPdf().catch(() => {}); }, 180);
+      R.resizeTimer = setTimeout(() => { if (R.root && R.pdf) renderPdf().catch(() => {}); else paintFindMarks(false); }, 180);
     });
     R.resize.observe(target);
   }
 
   function unmount() {
+    stopSplit();
     ++R.renderEpoch; R.pageTask?.cancel(); R.textTask?.cancel(); R.resize?.disconnect();
     clearTimeout(R.resizeTimer); R.root = null; R.shadow = null;
   }
 
   document.addEventListener("change", event => {
+    if (["reader-find-case", "reader-find-word"].includes(event.target.id)) {
+      R.find.caseSensitive = $("#reader-find-case").checked; R.find.wholeWord = $("#reader-find-word").checked;
+      return runFind();
+    }
     if (event.target.id === "reader-file" || event.target.hasAttribute("data-reader-upload")) return openFile(event.target.files?.[0]);
     if (event.target.id === "reader-page-number") return changePage(event.target.value);
     if (event.target.id === "reader-zoom") { R.zoom = Number(event.target.value); return renderPdf().catch(() => {}); }
@@ -306,6 +513,7 @@ window.ReaderUI = (() => {
   });
 
   document.addEventListener("submit", event => {
+    if (event.target.matches("[data-reader-find]")) { event.preventDefault(); runFind(); return; }
     if (!event.target.matches("[data-reader-settings]")) return;
     event.preventDefault();
     const data = Object.fromEntries(new FormData(event.target));
@@ -319,6 +527,12 @@ window.ReaderUI = (() => {
     const button = event.target.closest("[data-reader-action]");
     if (!button) return;
     const action = button.dataset.readerAction;
+    if (action === "find-toggle") return toggleFind(!R.find.open);
+    if (action === "find-close") return toggleFind(false);
+    if (action === "find-stop") { cancelFind(); updateFindStatus(); return; }
+    if (action === "find-prev") return goFind(R.find.current - 1);
+    if (action === "find-next") return goFind(R.find.current + 1);
+    if (action === "find-result") return goFind(Number(button.dataset.index));
     if (action === "settings") return settingsDialog();
     if (action === "forget-settings") { cancelAnalysis(); R.settings = null; view.dialog.close(); view.dialog.replaceChildren(); updateHeader(); resultContent(); return; }
     if (action === "example") {
@@ -340,17 +554,48 @@ window.ReaderUI = (() => {
   });
 
   document.addEventListener("keydown", event => {
+    if (R.root && R.file && state.mode === "reader" && !view.dialog.open && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "f") {
+      event.preventDefault(); toggleFind(true); return;
+    }
+    if (event.target.id === "reader-query" && event.key === "Enter" && R.find.complete && R.find.matches.length && event.target.value.trim() === R.find.searchedQuery) {
+      event.preventDefault(); goFind(R.find.current + (event.shiftKey ? -1 : 1)); return;
+    }
+    if (event.key === "Escape" && event.target.closest("#reader-find")) { event.preventDefault(); toggleFind(false); return; }
+    if (event.target.id === "reader-splitter" && ["ArrowLeft", "ArrowRight", "Home"].includes(event.key)) {
+      event.preventDefault(); applySplit(event.key === "Home" ? .61 : R.split + (event.key === "ArrowRight" ? .02 : -.02)); return;
+    }
     const tab = event.target.closest(".reader-result-tabs [role=tab]");
     if (!tab || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     const tabs = ["translation", "vocabulary", "rewrites"], index = tabs.indexOf(R.tab);
     R.tab = event.key === "Home" ? tabs[0] : event.key === "End" ? tabs[2] : tabs[(index + (event.key === "ArrowRight" ? 1 : 2)) % 3];
     event.preventDefault(); resultContent(); $("#reader-tab-" + R.tab).focus();
   });
-  document.addEventListener("pointerdown", event => { if (event.target.closest("#reader-document")) R.selecting = true; });
-  document.addEventListener("pointerup", () => { R.selecting = false; clearTimeout(R.timer); R.timer = setTimeout(selectionFromDocument, 180); });
+  document.addEventListener("input", event => {
+    if (event.target.id !== "reader-query") return;
+    cancelFind(); clearFindMarks();
+    Object.assign(R.find, { query: event.target.value, matches: [], count: 0, current: -1, complete: false, stopped: false, searchedQuery: "", error: "" });
+    updateFindStatus();
+    if (R.find.query.trim()) R.findTimer = setTimeout(runFind, 300);
+  });
+  document.addEventListener("pointerdown", event => {
+    if (event.target.id === "reader-splitter" && event.button === 0) {
+      event.preventDefault(); R.dragPointer = event.pointerId; R.dragHandle = event.target;
+      R.dragHandle.focus({ preventScroll: true }); R.dragHandle.setPointerCapture(event.pointerId);
+      document.body.classList.add("reader-resizing"); return;
+    }
+    if (event.target.closest("#reader-document")) R.selecting = true;
+  });
+  document.addEventListener("pointermove", event => {
+    if (event.pointerId !== R.dragPointer || !R.root) return;
+    const box = $(".reader-grid").getBoundingClientRect(); applySplit((event.clientX - box.left - 13) / (box.width - 26));
+  });
+  document.addEventListener("pointerup", () => { stopSplit(); R.selecting = false; clearTimeout(R.timer); R.timer = setTimeout(selectionFromDocument, 180); });
+  document.addEventListener("pointercancel", () => { stopSplit(); R.selecting = false; });
+  document.addEventListener("dblclick", event => { if (event.target.id === "reader-splitter") applySplit(.61); });
+  window.addEventListener("blur", stopSplit);
   document.addEventListener("selectionchange", () => { if (!R.selecting) { clearTimeout(R.timer); R.timer = setTimeout(selectionFromDocument, 400); } });
   document.addEventListener("dragover", event => { if (event.target.closest("#reader-document")) event.preventDefault(); });
   document.addEventListener("drop", event => { if (event.target.closest("#reader-document")) { event.preventDefault(); openFile(event.dataTransfer.files?.[0]); } });
 
-  return { page, mount, unmount, settingsDialog, clearSession() { closeFile(); R.settings = null; R.terms = ""; R.auto = true; unmount(); clearTimeout(R.timer); } };
+  return { page, mount, unmount, settingsDialog, clearSession() { closeFile(); R.settings = null; R.terms = ""; R.auto = true; R.split = .61; unmount(); clearTimeout(R.timer); } };
 })();

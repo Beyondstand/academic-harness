@@ -91,7 +91,7 @@ def main():
                     content = response.read()
                     assert response.status == expected, (path, response.status, content[:600])
                     return json.loads(content) if response.headers.get_content_type() == "application/json" else content
-            assert api("/api/status")["version"] == "0.4.0"
+            assert api("/api/status")["version"] == "0.5.0"
             assert api("/api/status")["storage"] == "memory"
             demo = api("/api/projects")["projects"][0]
             project = api(f"/api/projects/{demo['id']}")

@@ -1,10 +1,16 @@
-﻿学术工作台 0.4 使用说明
+﻿学术工作台 0.5 使用说明
+
+0.5 新增：全文搜索与可调分栏
+打开文献后，用全文搜索框或 Ctrl+F 查找整篇原文。PDF 会搜索所有页面，匹配位置附页码和上下文；支持中文、区分大小写和英文全词。上一处、下一处可跳转，Enter 到下一处，Shift+Enter 到上一处，Esc 收起查找栏。
+搜索高亮不触发模型请求。关键词按普通文字匹配，搜索途中可以停止；总数完整统计，最多提供前 2,000 处定位，匹配过多可细化关键词。扫描页没有文字时仍需 OCR。
+宽屏下拖动原文与译文之间的竖线可调整两栏宽度，PDF 自动重新适宽。双击或 Home 恢复默认，竖线获得焦点后可用左右方向键调整。窄屏自动上下排列。
+搜索、分栏无需配置模型服务。关键词、文本缓存和分栏比例仅保留在会话内存中；切换文献清除旧关键词，刷新或清空会话后全部重置。
 
 在线教程：https://beyondstand.github.io/academic-harness/#reader
-下载版本：https://github.com/Beyondstand/academic-harness/releases/tag/v0.4.0
+下载版本：https://github.com/Beyondstand/academic-harness/releases/tag/v0.5.0
 
 文献阅读
-1. 双击 AcademicHarness-0.4.exe。进入侧栏「文献阅读」，点击「打开文献」或拖入文件。也可使用合成示例 PDF 熟悉操作。
+1. 双击 AcademicHarness-0.5.exe。进入侧栏「文献阅读」，点击「打开文献」或拖入文件。也可使用合成示例 PDF 熟悉操作。
 2. 支持 PDF、DOCX、TXT、Markdown，每份最多 25 MB。PDF 保留原页面、图表和公式，支持翻页、跳页、适宽缩放；DOCX 为排版预览，纯文本保留原始文字。
 3. 点击「模型设置」，填写 OpenAI 兼容服务地址、实际模型 ID 和可选密钥。阅读密钥仅在本次会话内存中用于连续划选请求，可点击「断开并清除密钥」移除。程序不附带模型服务。
 4. 用鼠标拖动选中一句或一段文字。开启自动分析后，松开鼠标即可请求结果。每次最多选择 6,000 字符，只发送选文与指定术语，整篇文件不会上传。
@@ -32,4 +38,4 @@ DOCX 的复杂公式、浮动图表和分页可能与 Word 不同，精确版式
 
 来源与许可
 Academic Humanizer（AIScientists-Dev，MIT）及 Academic Research Skills by Cheng-I Wu（CC-BY-NC 4.0 非商业改编）。
-阅读器内置 PDF.js 6.5.438 兼容构建（Apache-2.0）、docx-preview 0.4.1（Apache-2.0）、JSZip 3.10.2（选用 MIT）。字体和解码组件许可随程序和源码提供。所有阅读依赖均随软件本地打包，无需访问 CDN。
+阅读器内置 PDF.js 6.5.438 兼容构建（Apache-2.0）、docx-preview 0.5.1（Apache-2.0）、JSZip 3.10.2（选用 MIT）。字体和解码组件许可随程序和源码提供。所有阅读依赖均随软件本地打包，无需访问 CDN。

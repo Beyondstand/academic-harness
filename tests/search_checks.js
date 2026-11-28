@@ -1,0 +1,26 @@
+const assert = require('node:assert/strict');
+const { findMatches, pdfText, createSearch, cacheText } = require('../software/static/reader-tools.js');
+
+let result = findMatches('A method improves accuracy. METHOD differs from methods.', 'method');
+assert.equal(result.count, 3);
+assert.equal(findMatches('A method improves accuracy. METHOD differs from methods.', 'method', { wholeWord: true }).count, 2);
+assert.equal(findMatches('A method improves accuracy. METHOD differs from methods.', 'METHOD', { caseSensitive: true }).count, 1);
+const source = 'Before first\r\n\n  second\tvalue after';
+result = findMatches(source, 'first second value');
+assert.equal(result.count, 1);
+assert.equal(source.slice(result.matches[0].start, result.matches[0].end), 'first\r\n\n  second\tvalue');
+assert.equal(findMatches('研究方法改进，方法可复核。', '方法', { wholeWord: true }).count, 2);
+const literal = '[1]. (x+y) *? \\ ^$ {z} |';
+assert.equal(findMatches(literal, literal).count, 1);
+assert.equal(findMatches('nothing to see', 'xyz').count, 0);
+assert.equal(findMatches('   ', '').count, 0);
+assert.equal(findMatches('<img src=x onerror=bad()>', '<img').matches[0].text, '<img');
+result = findMatches('method '.repeat(5000), 'method', {}, 3);
+assert.equal(result.count, 5000); assert.equal(result.matches.length, 3);
+assert.throws(() => findMatches('abc', 'x'.repeat(201)));
+const text = pdfText([{ str:'A ' },{str:'meth'},{str:'od',hasEOL:true},{str:'works.'}]);
+assert.equal(text, 'A method\nworks.');
+assert.equal(findMatches(text, 'method works').count, 1);
+const state = createSearch(); cacheText(state, 1, 'x'.repeat(1200000)); cacheText(state, 2, 'y'.repeat(1200000));
+assert(!state.cache.has(1)); assert(state.cache.has(2)); assert(state.cacheChars <= 2000000);
+console.log('Passed literal search, English case/whole-word filters, Chinese, cross-line offsets, PDF formatted runs, safe regex literals, exact total beyond navigation cap, query bounds and bounded cache.');

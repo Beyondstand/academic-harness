@@ -103,7 +103,7 @@ function headerMarkup() {
   const p = state.active;
   view.rail.innerHTML = `
     <div class="brand"><div class="brand-logo" aria-hidden="true">h<span>·</span></div>
-      <div><span class="brand-name">学术工作台</span><span class="brand-sub">ACADEMIC HARNESS / 0.4</span></div></div>
+      <div><span class="brand-name">学术工作台</span><span class="brand-sub">ACADEMIC HARNESS / 0.5</span></div></div>
     ${window.StudioUI ? StudioUI.navigation() : ""}
     <section class="rail-section" aria-label="项目列表">
       <div class="rail-heading"><span>本次会话</span><button type="button" class="rail-plus" data-action="new" aria-label="新建项目" title="新建项目">+</button></div>
@@ -351,7 +351,7 @@ function welcomeMarkup() {
 
 function homeMarkup() {
   const tools = [
-    ["reader", "文献阅读", "读原版，也读懂每一句", "划选原文，查看中文翻译、语境同义词和不同句式。", "原版 PDF · 划选翻译 · 同义改写"],
+    ["reader", "文献阅读", "读原版，也读懂每一句", "全文搜索定位原文，划选查看中文翻译、语境同义词和不同句式。", "原版 PDF · 全文搜索 · 划选翻译"],
     ["research", "研究与文献", "从一个清晰的问题开始", "规划研究路线，整理文献与证据，记录每一次筛选决定。", "检索 · 双人筛选 · PRISMA"],
     ["writing", "写作优化", "让表达贴近你的研究", "审查套话与过度推断，改写后核对数值、公式和引文。", "作者语气 · 保护检查 · Word"],
     ["peer", "评审与修订", "让每一条意见都有去处", "结合稿件位置和证据，追踪审稿意见、修改与验收。", "辅助评审 · 修订矩阵 · 检查点"],

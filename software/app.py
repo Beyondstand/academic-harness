@@ -27,7 +27,7 @@ from model_assist import ask_model
 import scholar
 
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 APP_ROOT = Path(__file__).resolve().parent
 MAX_BODY = 18 * 1024 * 1024
 ID = re.compile(r"[a-f0-9]{32}\Z")
@@ -37,7 +37,7 @@ REVIEW_KEYS = ("claims", "summary")
 ASSETS = {"app.js": "text/javascript; charset=utf-8", "styles.css": "text/css; charset=utf-8",
           "studio.js": "text/javascript; charset=utf-8", "studio.css": "text/css; charset=utf-8",
           "theme.css": "text/css; charset=utf-8", "reader.js": "text/javascript; charset=utf-8",
-          "reader.css": "text/css; charset=utf-8"}
+          "reader.css": "text/css; charset=utf-8", "reader-tools.js": "text/javascript; charset=utf-8"}
 DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
 
