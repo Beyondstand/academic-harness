@@ -1,0 +1,17 @@
+Python numerical runtime in the browser
+
+Pyodide 0.29.4, CPython 3.13.2, NumPy 2.2.5, SciPy 1.14.1.
+The immutable runtime and selected wheels are included under static/compute/pyodide.
+Runtime source: https://github.com/pyodide/pyodide/tree/0.29.4
+Distribution: https://www.npmjs.com/package/pyodide/v/0.29.4
+Selected wheel origin: https://cdn.jsdelivr.net/pyodide/v0.29.4/full/
+Hashes match the supplied pyodide-lock.json and static/compute/manifest.json.
+No patches to the upstream compiled runtime or wheels.
+Pyodide license: pyodide-LICENSE.txt. NumPy/SciPy and their compiled components retain license texts within their original wheel archives and installed dist-info metadata.
+
+Word equation conversion
+latex2mathml 3.81.1: https://github.com/roniemartinez/latex2mathml (MIT)
+mathml2omml 0.0.2: https://github.com/amedama41/mathml2omml (MIT)
+The complete published license notices are retained separately in this directory.
+
+Generated research code is returned as a draft and evaluated against explicitly recorded paper evidence. It does not inherit an assertion of research validity or an endorsement by these dependency authors.

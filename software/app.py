@@ -25,11 +25,13 @@ from engine import demo_project_fields, run_model, validate_model
 from documents import import_material, render_report, results_csv
 from model_assist import ask_model
 import scholar
+import paper_flow
+from paper_source import intake as intake_paper
 
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 APP_ROOT = Path(__file__).resolve().parent
-MAX_BODY = 18 * 1024 * 1024
+MAX_BODY = 36 * 1024 * 1024
 ID = re.compile(r"[a-f0-9]{32}\Z")
 TOKEN = secrets.token_urlsafe(32)
 ASSESSMENT_KEYS = ("question", "prior", "notes", "direction")
@@ -37,7 +39,9 @@ REVIEW_KEYS = ("claims", "summary")
 ASSETS = {"app.js": "text/javascript; charset=utf-8", "styles.css": "text/css; charset=utf-8",
           "studio.js": "text/javascript; charset=utf-8", "studio.css": "text/css; charset=utf-8",
           "theme.css": "text/css; charset=utf-8", "reader.js": "text/javascript; charset=utf-8",
-          "reader.css": "text/css; charset=utf-8", "reader-tools.js": "text/javascript; charset=utf-8"}
+          "reader.css": "text/css; charset=utf-8", "reader-tools.js": "text/javascript; charset=utf-8",
+          "compute-client.js": "text/javascript; charset=utf-8", "paper.js": "text/javascript; charset=utf-8",
+          "paper.css": "text/css; charset=utf-8"}
 DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
 
@@ -85,6 +89,9 @@ class Projects:
         with self.lock:
             projects = [{key: project[key] for key in ("id", "title", "kind", "stage", "updated_at")}
                         for project in self.records.values()]
+            for item in projects:
+                current = self.records[item['id']].get('paper', {})
+                item['paper_status'] = current.get('status') if current.get('source') else None
             return sorted(projects, key=lambda project: project["updated_at"], reverse=True)
 
     def read(self, project_id: str) -> dict:
@@ -95,10 +102,12 @@ class Projects:
                 raise FileNotFoundError(project_id)
             project = deepcopy(self.records[project_id])
         scholar.ensure(project)
+        paper_flow.ensure(project)
         return project
 
     def write(self, project: dict) -> dict:
         scholar.ensure(project)
+        paper_flow.ensure(project)
         project.pop("studio_status", None)
         project["updated_at"] = timestamp()
         with self.lock:
@@ -148,6 +157,103 @@ class Projects:
         project["documents"].append(entry)
 
     def execute(self, project_id: str, action: str, data: dict) -> dict:
+        if action in ('paper/chunk', 'paper/generate'):
+            with self.lock:
+                snapshot = self.read(project_id)
+                paper = paper_flow.ensure(snapshot)
+                if not paper['source']:
+                    raise ValueError('请先输入文献文件。')
+                generation = paper['generation']
+            if action == 'paper/chunk':
+                result = paper_flow.analyze_chunk(paper, data)
+            else:
+                result = paper_flow.generate_program(paper, data)
+            with self.lock:
+                project = self.read(project_id)
+                current = paper_flow.ensure(project)
+                if current['generation'] != generation:
+                    raise ValueError('文献或任务已改变，本次旧结果已丢弃。')
+                if action == 'paper/chunk':
+                    current['parts'][str(result['index'])] = result
+                    current.update(program=None, result=None, run_ticket=None)
+                    paper_flow.merge_parts(current)
+                else:
+                    current['program'], current['direction'] = result
+                    current.update(result=None, run_ticket=None, status='generated')
+                return self.write(project)
+        if action.startswith('paper/'):
+            if action == 'paper/import':
+                with self.lock:
+                    pending_project = self.read(project_id)
+                    pending = paper_flow.ensure(pending_project)
+                    intake_token = secrets.token_hex(12)
+                    pending.update(intake_token=intake_token, generation=secrets.token_hex(12), run_ticket=None)
+                    self.write(pending_project)
+                name, encoded = data.get('name'), data.get('content_base64')
+                if not isinstance(name, str) or not isinstance(encoded, str): raise ValueError('请选择文献。')
+                try: content = base64.b64decode(encoded, validate=True)
+                except (ValueError, binascii.Error) as error: raise ValueError('文献文件无法解码。') from error
+                source = intake_paper(name, content)
+            with self.lock:
+                project = self.read(project_id)
+                paper = paper_flow.ensure(project)
+                if action == 'paper/import':
+                    if paper.get('intake_token') != intake_token:
+                        raise ValueError('已改用其他文献，旧的读取结果已丢弃。')
+                    # Replacing the paper removes its old memory-only attachment.
+                    if paper['source']:
+                        old_id = paper['source']['id']
+                        project['documents'] = [d for d in project['documents'] if d['id'] != old_id]
+                        self.materials.pop((project_id, old_id), None)
+                    if sum(map(len, self.materials.values())) + len(content) > 128 * 1024 * 1024:
+                        raise ValueError('本次会话附件超过 128 MB，请先导出并清空会话。')
+                    self.materials[(project_id, source['id'])] = content
+                    project['documents'].append({'id': source['id'], 'name': source['name'], 'sha256': source['sha256'],
+                                                 'page_count': source['page_count'], 'pages': source['pages'], 'warning': ''})
+                    project.pop('paper', None)
+                    paper = paper_flow.ensure(project)
+                    paper.update(source=source, status='imported')
+                    project['title'] = source['name'].rsplit('.', 1)[0][:100]
+                elif action == 'paper/cancel':
+                    paper.update(generation=secrets.token_hex(12), run_ticket=None, intake_token=None)
+                elif action == 'paper/demo':
+                    import paper_demo
+                    paper_demo.seed(paper, APP_ROOT)
+                elif action == 'paper/reset':
+                    paper.update(generation=secrets.token_hex(12), parts={}, analysis=None, program=None, result=None, run_ticket=None, status='imported')
+                elif action == 'paper/update':
+                    if not paper['analysis']: raise ValueError('请先完成拆解。')
+                    candidate = data.get('analysis')
+                    if not isinstance(candidate, dict) or len(json.dumps(candidate, ensure_ascii=False)) > 2_000_000:
+                        raise ValueError('核对内容格式无效或过大。')
+                    # Apply only checked anchors/direction; original source and model evidence remain intact.
+                    anchors = candidate.get('anchors', [])
+                    if not isinstance(anchors, list) or len(anchors) > 5000: raise ValueError('锚点列表无效。')
+                    normalized = []
+                    for i, item in enumerate(anchors):
+                        row = paper_flow.normalize_anchor(item, paper['source'], range(1, paper['source']['page_count'] + 1), (), f'u-a{i}')
+                        if data.get('confirm_sources'):
+                            row['source']['status'] = 'user-confirmed'
+                            for value in row['tolerances'].values():
+                                if value: value['kind'] = 'user-confirmed'
+                        normalized.append(row)
+                    paper['analysis']['anchors'] = normalized
+                    paper['direction'] = paper_flow.text(data.get('direction', paper['direction']), 6000)
+                    paper['user_notes'] = paper_flow.text(data.get('user_notes', paper.get('user_notes', '')), 24000)
+                    paper.update(generation=secrets.token_hex(12), program=None, result=None, run_ticket=None, status='analyzed')
+                elif action == 'paper/job':
+                    job = paper_flow.execution_job(paper)
+                    self.write(project)
+                    return {'job': job}
+                elif action == 'paper/result':
+                    paper_flow.compare_execution(paper, data)
+                elif action == 'paper/error':
+                    if data.get('generation') != paper['generation']:
+                        raise ValueError('旧任务的异常已忽略。')
+                    paper['last_error'] = paper_flow.text(data.get('message', ''), 12000)
+                    paper.update(status='generated' if paper['program'] else paper['status'], run_ticket=None)
+                else: raise FileNotFoundError(action)
+                return self.write(project)
         if action.startswith("studio/"):
             studio_action = action[7:]
             if studio_action in {"writing/rewrite", "research/search", "research/verify", "job"}:
@@ -233,6 +339,10 @@ class Projects:
                 if not ID.fullmatch(doc_id) or not any(doc["id"] == doc_id for doc in project["documents"]):
                     raise FileNotFoundError(doc_id)
                 project["documents"] = [doc for doc in project["documents"] if doc["id"] != doc_id]
+                current_paper = paper_flow.ensure(project)
+                if current_paper['source'] and current_paper['source']['id'] == doc_id:
+                    project.pop('paper', None)
+                    paper_flow.ensure(project)
                 project.update(ai_draft="", ai_task="")
                 self.write(project)
                 self.materials.pop((project_id, doc_id), None)
@@ -271,14 +381,19 @@ class RequestHandler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         logging.debug(fmt, *args)
 
-    def send_data(self, content: bytes, media: str, *, status: int = 200, filename: str | None = None):
+    def send_data(self, content: bytes, media: str, *, status: int = 200, filename: str | None = None, compute: bool = False):
         self.send_response(status)
         self.send_header("Content-Type", media)
         self.send_header("Content-Length", str(len(content)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
-        self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+        if compute:
+            base = f"http://{self.headers['Host']}/static/compute/"
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Content-Security-Policy", f"default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' {base}; connect-src {base}; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'")
+        else:
+            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
         if filename:
             self.send_header("Content-Disposition", f"attachment; filename*=UTF-8''{quote(filename, safe='')}")
         self.end_headers()
@@ -310,6 +425,15 @@ class RequestHandler(BaseHTTPRequestHandler):
         return body
 
     def route(self, mutate: bool):
+        path = urlsplit(self.path).path
+        if not mutate and path.startswith('/static/compute/') and self.headers.get('Host') in self.server.hosts:
+            base = (APP_ROOT / 'static/compute').resolve()
+            file = (base / path[len('/static/compute/'):]).resolve()
+            types = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.wasm': 'application/wasm', '.zip': 'application/zip', '.whl': 'application/zip', '.py': 'text/plain; charset=utf-8'}
+            if not file.is_relative_to(base) or not file.is_file() or file.suffix not in types:
+                raise FileNotFoundError(path)
+            self.send_data(file.read_bytes(), types[file.suffix], compute=True)
+            return
         if not self.valid_request(mutate):
             self.send_json({"error": "请在本机打开应用并刷新页面。"}, status=HTTPStatus.FORBIDDEN)
             return
@@ -335,6 +459,8 @@ class RequestHandler(BaseHTTPRequestHandler):
             self.send_json({"version": VERSION, "storage": "memory", "retention": "session-only", "idle_clear_seconds": 120})
         elif not mutate and path == "/api/reader/example":
             self.send_data((APP_ROOT / "sample/reader-demo.pdf").read_bytes(), "application/pdf")
+        elif not mutate and path == '/api/paper/example':
+            self.send_data((APP_ROOT / 'sample/paper-demo.pdf').read_bytes(), 'application/pdf')
         elif mutate and path == "/api/session/leave":
             self.request_json()
             projects.clear()
@@ -387,7 +513,16 @@ class RequestHandler(BaseHTTPRequestHandler):
             raise FileNotFoundError(path)
 
     def export(self, project: dict, kind: str):
-        if kind == "project":
+        if kind in ('paper-assessment', 'paper-report', 'paper-project'):
+            from paper_export import report as paper_report, project_zip
+            paper = paper_flow.ensure(project)
+            if kind == 'paper-project':
+                original = self.server.projects.materials.get((project['id'], paper['source']['id'])) if paper['source'] else None
+                self.send_data(project_zip(project, original), 'application/zip', filename='文献复现工程.zip')
+            else:
+                self.send_data(paper_report(project, include_result=kind == 'paper-report'), DOCX,
+                               filename='文献复现报告.docx' if kind == 'paper-report' else '文献拆解报告.docx')
+        elif kind == "project":
             self.send_data(json.dumps(project, ensure_ascii=False, indent=2).encode("utf-8"), "application/json; charset=utf-8", filename="研究项目.json")
         elif kind in ("assessment", "final"):
             self.send_data(render_report(project, kind), DOCX, filename="拆解报告.docx" if kind == "assessment" else "验证报告.docx")

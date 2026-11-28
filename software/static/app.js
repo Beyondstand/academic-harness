@@ -16,7 +16,7 @@ const state = {
   projects: [], active: null, screen: 1, drafts: new Map(),
   busy: false, chart: null, resize: null, selectedDiameter: null, noticeTimer: null,
   status: null, stopped: false,
-  mode: "home",
+  mode: "paper",
 };
 
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -79,7 +79,7 @@ async function loadProjects(id = null) {
 function adopt(project, screen = state.screen) {
   state.active = project;
   const index = state.projects.findIndex((entry) => entry.id === project.id);
-  const summary = { id: project.id, title: project.title, kind: project.kind, stage: project.stage, updated_at: project.updated_at };
+  const summary = { id: project.id, title: project.title, kind: project.kind, stage: project.stage, updated_at: project.updated_at, paper_status: project.paper?.source ? project.paper.status : null };
   if (index >= 0) state.projects[index] = summary;
   else state.projects.unshift(summary);
   state.screen = Math.min(screen, project.stage);
@@ -103,14 +103,14 @@ function headerMarkup() {
   const p = state.active;
   view.rail.innerHTML = `
     <div class="brand"><div class="brand-logo" aria-hidden="true">h<span>·</span></div>
-      <div><span class="brand-name">学术工作台</span><span class="brand-sub">ACADEMIC HARNESS / 0.5</span></div></div>
+      <div><span class="brand-name">学术工作台</span><span class="brand-sub">ACADEMIC HARNESS / 0.6</span></div></div>
     ${window.StudioUI ? StudioUI.navigation() : ""}
     <section class="rail-section" aria-label="项目列表">
       <div class="rail-heading"><span>本次会话</span><button type="button" class="rail-plus" data-action="new" aria-label="新建项目" title="新建项目">+</button></div>
       <div class="project-list">${state.projects.map((entry) => `
         <button class="project-link" type="button" data-project="${esc(entry.id)}" title="${esc(entry.title)}" ${entry.id === p?.id ? 'aria-current="page"' : ""}>
           <span class="project-mark" aria-hidden="true">${entry.kind === "demo" ? "∿" : "▤"}</span>
-          <span class="project-copy"><span class="project-title">${esc(entry.title)}</span><span class="project-sub">${entry.kind === "demo" ? "T01 / 内置算例" : `S${esc(entry.stage)} / 研究项目`}</span></span>
+          <span class="project-copy"><span class="project-title">${esc(entry.title)}</span><span class="project-sub">${entry.paper_status ? esc(({imported:'全文已读取',analyzing:'正在拆解',analyzed:'拆解完成',generated:'代码已生成',completed:'已运行 · 查看验收',failed:'已运行 · 待复核'})[entry.paper_status] || '文献项目') : entry.kind === "demo" ? "T01 / 内置算例" : `S${esc(entry.stage)} / 研究项目`}</span></span>
         </button>`).join("") || '<span class="rail-empty">尚无项目</span>'}</div>
     </section>
     <div class="rail-foot">
@@ -120,8 +120,8 @@ function headerMarkup() {
     </div>`;
 
   view.masthead.innerHTML = `
-    <div class="crumb"><span>工作台</span><span class="crumb-divider" aria-hidden="true">/</span><strong>${esc(state.mode === "home" ? "总览" : p?.title || "项目")}</strong></div>
-    <div class="mast-actions"><a class="button ghost" href="${guideUrl}" target="_blank" rel="noopener noreferrer">使用教程</a>${button("清空会话", "clear-session", "ghost")}${button("工作台说明", "about", "ghost")}${p ? button("模型协助", "assist", "") : ""}</div>`;
+    <div class="crumb"><span>工作台</span><span class="crumb-divider" aria-hidden="true">/</span><strong>${esc(state.mode === "home" ? "总览" : state.mode === 'paper' && !p?.paper?.source ? '文献复现' : p?.title || "项目")}</strong></div>
+    <div class="mast-actions"><a class="button ghost" href="${guideUrl}" target="_blank" rel="noopener noreferrer">使用教程</a>${button("清空会话", "clear-session", "ghost")}${button("工作台说明", "about", "ghost")}${p && state.mode !== 'paper' ? button("模型协助", "assist", "") : ""}</div>`;
 }
 
 function stagesMarkup() {
@@ -355,7 +355,8 @@ function homeMarkup() {
     ["research", "研究与文献", "从一个清晰的问题开始", "规划研究路线，整理文献与证据，记录每一次筛选决定。", "检索 · 双人筛选 · PRISMA"],
     ["writing", "写作优化", "让表达贴近你的研究", "审查套话与过度推断，改写后核对数值、公式和引文。", "作者语气 · 保护检查 · Word"],
     ["peer", "评审与修订", "让每一条意见都有去处", "结合稿件位置和证据，追踪审稿意见、修改与验收。", "辅助评审 · 修订矩阵 · 检查点"],
-    ["numeric", "数值复现", "让结果经得起再运行", "从基准重建到参数冻结，用独立留出点验证改进。", "标量公式 · 参数标定 · 留出验证"],
+    ["paper", "文献复现", "先输入文献，再展开任务", "全文拆解、生成代码、隔离运行并逐锚点核对，导出可复跑工程。", "全文定位 · Python 运行 · 工程 ZIP"],
+    ["numeric", "标量验算", "保留原有简式工具", "手动配置标量表达式，检查参数标定、留出预测与退化。", "高级工具 · 标量表达式"],
   ];
   return `<section class="overview-hero"><div class="overview-copy"><p class="eyebrow">ACADEMIC HARNESS</p>
     <h1 id="scene-heading" tabindex="-1">让研究的每一步，<br><span>都有依据。</span></h1>
@@ -375,17 +376,23 @@ function homeMarkup() {
 
 function render({ focus = false } = {}) {
   window.ReaderUI?.unmount();
+  window.PaperUI?.unmount();
   state.resize?.disconnect();
   state.resize = null;
   headerMarkup();
   const pages = [assessmentMarkup, modelMarkup, runMarkup, reviewMarkup];
   view.main.innerHTML = state.stopped ? '<section class="card"><h1>会话已清空，工作台已退出</h1><p>可以关闭这个浏览器标签页。</p></section>'
     : `<div class="session-banner"><span class="session-symbol" aria-hidden="true">◇</span><span><strong>临时会话</strong> 输入与附件仅在内存中处理。刷新或关闭前，请导出需要的结果。</span></div>` +
-      (state.mode === "home" ? homeMarkup() : state.active ? (state.mode === "numeric" ? `${stagesMarkup()}${pages[state.screen - 1]()}` : StudioUI.page(state.mode)) : welcomeMarkup());
+      (state.mode === "paper" ? '<div id="paper-workspace"></div>' : state.mode === "home" ? homeMarkup() : state.active ? (state.mode === "numeric" ? `${stagesMarkup()}${pages[state.screen - 1]()}` : StudioUI.page(state.mode)) : welcomeMarkup());
   view.main.querySelectorAll("form").forEach(form => form.autocomplete = "off");
   view.workspace.setAttribute("aria-busy", String(state.busy));
   setupChart();
   if (state.mode === "reader" && !state.stopped) ReaderUI.mount();
+  if (state.mode === 'paper' && !state.stopped) PaperUI.mount(view.main.querySelector('#paper-workspace'), {
+    request, getProject: () => state.active, notify,
+    adopt: project => { adopt(project); headerMarkup(); },
+    openReader: file => { state.mode = 'reader'; render(); ReaderUI.openFile(file); },
+  });
   if (focus) {
     window.scrollTo({ top: 0, behavior: "instant" });
     view.main.querySelector("#scene-heading")?.focus({ preventScroll: true });
@@ -797,6 +804,7 @@ function purgeSession() {
   state.resize?.disconnect(); state.resize = null;
   window.StudioUI?.clearSession();
   window.ReaderUI?.clearSession();
+  window.PaperUI?.clearSession();
   view.main.replaceChildren(); view.dialog.replaceChildren(); view.rail.replaceChildren(); view.masthead.replaceChildren();
   clearTimeout(state.noticeTimer); view.notification.textContent = ""; view.notification.hidden = true;
 }

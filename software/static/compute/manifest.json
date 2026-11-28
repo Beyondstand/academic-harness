@@ -1,0 +1,44 @@
+{
+  "pyodide": "0.29.4",
+  "packages": {
+    "numpy": "2.2.5",
+    "scipy": "1.14.1"
+  },
+  "files": [
+    {
+      "file": "numpy-2.2.5-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "bytes": 2823762,
+      "sha256": "800c98edc0c864dfa49f07005680c699b4b42b84eae1f8cb19d35b3634e7f05c"
+    },
+    {
+      "file": "pyodide-lock.json",
+      "bytes": 122027,
+      "sha256": "14d2c2dba101277999e17135e653d8f15389ad1437f53eae213bf0c3cdff723d"
+    },
+    {
+      "file": "pyodide.asm.js",
+      "bytes": 1074322,
+      "sha256": "fe75e97ef2c7a10c41f23b96344c553c7c1c62821bb206080dbb24941c06d5f3"
+    },
+    {
+      "file": "pyodide.asm.wasm",
+      "bytes": 8647684,
+      "sha256": "10090fe41e019ae669d512e1f747021a8db2aaab0f6dd6f85fa9368c55d681e3"
+    },
+    {
+      "file": "pyodide.js",
+      "bytes": 18597,
+      "sha256": "7be9e63eddf6bd8786a5ab71c8689c35731d187e3415fe58d7cb95423b50421a"
+    },
+    {
+      "file": "python_stdlib.zip",
+      "bytes": 2424002,
+      "sha256": "92cb24faa546818f3ef4050fd5bd2b6487bd2042efed2113af141d035f30efb4"
+    },
+    {
+      "file": "scipy-1.14.1-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "bytes": 16426457,
+      "sha256": "7a60ad5e52acd8d8059f4acc0932d701c3e07723d82e567523dd1a6e0e85ec3e"
+    }
+  ]
+}

@@ -90,7 +90,7 @@ def main():
                     assert reply.status == expect, (path, reply.status, response[:500])
                     return json.loads(response) if reply.headers.get_content_type() == "application/json" else response
 
-            assert api("/api/status")["version"] == "0.5.0"
+            assert api("/api/status")["version"] == "0.6.0"
             assert api("/api/projects", {}, expect=403, authenticated=False)["error"]
             demo_id = api("/api/projects")["projects"][0]["id"]
             prefix = f"/api/projects/{demo_id}"

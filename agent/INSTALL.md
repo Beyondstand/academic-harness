@@ -4,7 +4,7 @@
 
 - [完整使用教程](https://beyondstand.github.io/academic-harness/)
 - [一句话提示词与下载](https://beyondstand.github.io/academic-harness/#agent)
-- [Windows 软件 0.5](https://github.com/Beyondstand/academic-harness/releases/download/v0.5.0/AcademicHarness-0.5.exe)
+- [Windows 软件 0.6](https://github.com/Beyondstand/academic-harness/releases/download/v0.6.0/AcademicHarness-0.6.exe)
 - [技能完整包 Agent 1.2](https://github.com/Beyondstand/academic-harness/releases/download/agent-v1.2.0/AcademicHarness-Agent-Skills-1.2.zip)
 - [整合主入口 ZIP（推荐先装）](https://github.com/Beyondstand/academic-harness/releases/download/agent-v1.2.0/dashixiong-research-supervisor-agent-1.2.zip)
 - [Word 安装与验证手册](https://github.com/Beyondstand/academic-harness/releases/download/agent-v1.2.0/AcademicHarness-Agent-1.2-guide.docx)

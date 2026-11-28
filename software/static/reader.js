@@ -597,5 +597,5 @@ window.ReaderUI = (() => {
   document.addEventListener("dragover", event => { if (event.target.closest("#reader-document")) event.preventDefault(); });
   document.addEventListener("drop", event => { if (event.target.closest("#reader-document")) { event.preventDefault(); openFile(event.dataTransfer.files?.[0]); } });
 
-  return { page, mount, unmount, settingsDialog, clearSession() { closeFile(); R.settings = null; R.terms = ""; R.auto = true; R.split = .61; unmount(); clearTimeout(R.timer); } };
+  return { page, mount, unmount, openFile, settingsDialog, clearSession() { closeFile(); R.settings = null; R.terms = ""; R.auto = true; R.split = .61; unmount(); clearTimeout(R.timer); } };
 })();

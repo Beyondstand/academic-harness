@@ -1,0 +1,637 @@
+{
+  "parts": {
+    "0": {
+      "index": 0,
+      "pages": [
+        1,
+        2
+      ],
+      "title": "合成演示：阻尼振子与双参数改进",
+      "summary": "这是一份明确标注的两页合成文献。根据微分方程重建基准，用四个训练工况联合标定幅值和阻尼修正，再检查三个未参与标定的工况以及关闭新机制的退化行为。不是实际发表文献。",
+      "images_used": [],
+      "equations": [
+        {
+          "text": "Baseline equation: ydd + 2*d*yd + (d*d + omega*omega)*y = 0.",
+          "latex": "\\ddot y+2d\\dot y+(d^2+\\omega^2)y=0",
+          "role": "基准微分方程",
+          "source": {
+            "page": 1,
+            "quote": "Baseline equation: ydd + 2*d*yd + (d*d + omega*omega)*y = 0.",
+            "locator": "基准公式",
+            "status": "text-located"
+          }
+        },
+        {
+          "text": "Analytic reference: y(t)=A*exp(-d*t)*cos(omega*t).",
+          "latex": "y(t)=A\\exp(-dt)\\cos(\\omega t)",
+          "role": "原文给出的解析参照，不替代数值求解",
+          "source": {
+            "page": 1,
+            "quote": "Analytic reference: y(t)=A*exp(-d*t)*cos(omega*t).",
+            "locator": "",
+            "status": "text-located"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "A",
+          "value": "1.2",
+          "unit": "m",
+          "source": {
+            "page": 1,
+            "quote": "A=1.200000 m; d=0.150000 1/s; omega=2.000000 rad/s.",
+            "locator": "",
+            "status": "text-located"
+          }
+        },
+        {
+          "name": "d",
+          "value": "0.15",
+          "unit": "1/s",
+          "source": {
+            "page": 1,
+            "quote": "A=1.200000 m; d=0.150000 1/s; omega=2.000000 rad/s.",
+            "locator": "",
+            "status": "text-located"
+          }
+        },
+        {
+          "name": "omega",
+          "value": "2.0",
+          "unit": "rad/s",
+          "source": {
+            "page": 1,
+            "quote": "A=1.200000 m; d=0.150000 1/s; omega=2.000000 rad/s.",
+            "locator": "",
+            "status": "text-located"
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "text": "Initial conditions: y(0)=A and yd(0)=-d*A.",
+          "source": {
+            "page": 1,
+            "quote": "Initial conditions: y(0)=A and yd(0)=-d*A.",
+            "locator": "",
+            "status": "text-located"
+          }
+        }
+      ],
+      "algorithm": [
+        {
+          "text": "Numerical solver: DOP853; rtol=1e-11; atol=1e-12.",
+          "source": {
+            "page": 1,
+            "quote": "Numerical solver: DOP853; rtol=1e-11; atol=1e-12.",
+            "locator": "",
+            "status": "text-located"
+          }
+        }
+      ],
+      "anchors": [
+        {
+          "id": "c0-a0",
+          "label": "baseline: t=0s",
+          "kind": "A",
+          "role": "baseline",
+          "inputs": {
+            "t": 0,
+            "A": 1.2,
+            "d": 0.15,
+            "omega": 2.0
+          },
+          "expected": {
+            "y": 1.2
+          },
+          "raw_values": {
+            "y": "1.200000"
+          },
+          "input_units": {},
+          "output_units": {
+            "y": "m"
+          },
+          "tolerances": {
+            "y": {
+              "absolute": 1e-05,
+              "relative": 0.0,
+              "basis": "Verification uses absolute tolerance 0.000010 m.",
+              "kind": "source-stated"
+            }
+          },
+          "source": {
+            "page": 2,
+            "quote": "baseline t=0.00 s; y=1.200000 m; A=1.2; d=0.15; omega=2.0.",
+            "locator": "合成数值表",
+            "status": "text-located"
+          },
+          "independence": "",
+          "note": ""
+        },
+        {
+          "id": "c0-a1",
+          "label": "baseline: t=0.4s",
+          "kind": "A",
+          "role": "baseline",
+          "inputs": {
+            "t": 0.4,
+            "A": 1.2,
+            "d": 0.15,
+            "omega": 2.0
+          },
+          "expected": {
+            "y": 0.78736
+          },
+          "raw_values": {
+            "y": "0.787360"
+          },
+          "input_units": {},
+          "output_units": {
+            "y": "m"
+          },
+          "tolerances": {
+            "y": {
+              "absolute": 1e-05,
+              "relative": 0.0,
+              "basis": "Verification uses absolute tolerance 0.000010 m.",
+              "kind": "source-stated"
+            }
+          },
+          "source": {
+            "page": 2,
+            "quote": "baseline t=0.40 s; y=0.787360 m; A=1.2; d=0.15; omega=2.0.",
+            "locator": "合成数值表",
+            "status": "text-located"
+          },
+          "independence": "",
+          "note": ""
+        },
+        {
+          "id": "c0-a2",
+          "label": "baseline: t=0.8s",
+          "kind": "A",
+          "role": "baseline",
+          "inputs": {
+            "t": 0.8,
+            "A": 1.2,
+            "d": 0.15,
+            "omega": 2.0
+          },
+          "expected": {
+            "y": -0.031077
+          },
+          "raw_values": {
+            "y": "-0.031077"
+          },
+          "input_units": {},
+          "output_units": {
+            "y": "m"
+          },
+          "tolerances": {
+            "y": {
+              "absolute": 1e-05,
+              "relative": 0.0,
+              "basis": "Verification uses absolute tolerance 0.000010 m.",
+              "kind": "source-stated"
+            }
+          },
+          "source": {
+            "page": 2,
+            "quote": "baseline t=0.80 s; y=-0.031077 m; A=1.2; d=0.15; omega=2.0.",
+            "locator": "合成数值表",
+            "status": "text-located"
+          },
+          "independence": "",
+          "note": ""
+        },
+        {
+          "id": "c0-a3",
+          "label": "baseline: t=1.2s",
+          "kind": "A",
+          "role": "baseline",
+          "inputs": {
+            "t": 1.2,
+            "A": 1.2,
+            "d": 0.15,
+            "omega": 2.0
+          },
+          "expected": {
+            "y": -0.739108
+          },
+          "raw_values": {
+            "y": "-0.739108"
+          },
+          "input_units": {},
+          "output_units": {
+            "y": "m"
+          },
+          "tolerances": {
+            "y": {
+              "absolute": 1e-05,
+              "relative": 0.0,
+              "basis": "Verification uses absolute tolerance 0.000010 m.",
+              "kind": "source-stated"
+            }
+          },
+          "source": {
+            "page": 2,
+            "quote": "baseline t=1.20 s; y=-0.739108 m; A=1.2; d=0.15; omega=2.0.",
+            "locator": "合成数值表",
+            "status": "text-located"
+          },
+          "independence": "",
+          "note": ""
+        },
+        {
+          "id": "c0-a4",
+          "label": "baseline: t=1.6s",
+          "kind": "A",
+          "role": "baseline",
+          "inputs": {
+            "t": 1.6,
+            "A": 1.2,
+            "d": 0.15,
+            "omega": 2.0
+          },
+          "expected": {
+            "y": -0.942344
+          },
+          "raw_values": {
+            "y": "-0.942344"
+          },
+          "input_units": {},
+          "output_units": {
+            "y": "m"
+          },
+          "tolerances": {
+            "y": {
+              "absolute": 1e-05,
+              "relative": 0.0,
+              "basis": "Verification uses absolute tolerance 0.000010 m.",
+              "kind": "source-stated"
+            }
+          },
+          "source": {
+            "page": 2,
+            "quote": "baseline t=1.60 s; y=-0.942344 m; A=1.2; d=0.15; omega=2.0.",
+            "locator": "合成数值表",
+            "status": "text-located"
+          },
+          "independence": "",
+          "note": ""
+        },
+        {
+          "id": "c0-a5",
+          "label": "baseline: t=2s",
+          "kind": "A",
+          "role": "baseline",
+          "inputs": {
+            "t": 2.0,
+            "A": 1.2,
+            "d": 0.15,
+            "omega": 2.0
+          },
+          "expected": {
+            "y": -0.581077
+          },
+          "raw_values": {
+            "y": "-0.581077"
+          },
+          "input_units": {},
+          "output_units": {
+            "y": "m"
+          },
+          "tolerances": {
+            "y": {
+              "absolute": 1e-05,
+              "relative": 0.0,
+              "basis": "Verification uses absolute tolerance 0.000010 m.",
+              "kind": "source-stated"
+            }
+          },
+          "source": {
+            "page": 2,
+            "quote": "baseline t=2.00 s; y=-0.581077 m; A=1.2; d=0.15; omega=2.0.",
+            "locator": "合成数值表",
+            "status": "text-located"
+          },
+          "independence": "",
+          "note": ""
+        },
+        {
+          "id": "c0-a6",
+          "label": "training: t=0.25s",
+          "kind": "A",
+          "role": "training",
+          "inputs": {
+            "t": 0.25,
+            "A": 1.2,
+            "d": 0.15,
+            "omega": 2.0
+          },
+          "expected": {
+            "y": 1.143392
+          },
+          "raw_values": {
+            "y": "1.143392"
+          },
+          "input_units": {},
+          "output_units": {
+            "y": "m"
+          },
+          "tolerances": {
+            "y": {
+              "absolute": 1e-05,
+              "relative": 0.0,
+              "basis": "Verification uses absolute tolerance 0.000010 m.",
+              "kind": "source-stated"
+            }
+          },
+          "source": {
+            "page": 2,
+            "quote": "training t=0.25 s; y=1.143392 m; A=1.2; d=0.15; omega=2.0.",
+            "locator": "合成数值表",
+            "status": "text-located"
+          },
+          "independence": "",
+          "note": ""
+        },
+        {
+          "id": "c0-a7",
+          "label": "training: t=0.75s",
+          "kind": "A",
+          "role": "training",
+          "inputs": {
+            "t": 0.75,
+            "A": 1.2,
+            "d": 0.15,
+            "omega": 2.0
+          },
+          "expected": {
+            "y": 0.082151
+          },
+          "raw_values": {
+            "y": "0.082151"
+          },
+          "input_units": {},
+          "output_units": {
+            "y": "m"
+          },
+          "tolerances": {
+            "y": {
+              "absolute": 1e-05,
+              "relative": 0.0,
+              "basis": "Verification uses absolute tolerance 0.000010 m.",
+              "kind": "source-stated"
+            }
+          },
+          "source": {
+            "page": 2,
+            "quote": "training t=0.75 s; y=0.082151 m; A=1.2; d=0.15; omega=2.0.",
+            "locator": "合成数值表",
+            "status": "text-located"
+          },
+          "independence": "",
+          "note": ""
+        },
+        {
+          "id": "c0-a8",
+          "label": "training: t=1.25s",
+          "kind": "A",
+          "role": "training",
+          "inputs": {
+            "t": 1.25,
+            "A": 1.2,
+            "d": 0.15,
+            "omega": 2.0
+          },
+          "expected": {
+            "y": -0.829335
+          },
+          "raw_values": {
+            "y": "-0.829335"
+          },
+          "input_units": {},
+          "output_units": {
+            "y": "m"
+          },
+          "tolerances": {
+            "y": {
+              "absolute": 1e-05,
+              "relative": 0.0,
+              "basis": "Verification uses absolute tolerance 0.000010 m.",
+              "kind": "source-stated"
+            }
+          },
+          "source": {
+            "page": 2,
+            "quote": "training t=1.25 s; y=-0.829335 m; A=1.2; d=0.15; omega=2.0.",
+            "locator": "合成数值表",
+            "status": "text-located"
+          },
+          "independence": "",
+          "note": ""
+        },
+        {
+          "id": "c0-a9",
+          "label": "training: t=1.75s",
+          "kind": "A",
+          "role": "training",
+          "inputs": {
+            "t": 1.75,
+            "A": 1.2,
+            "d": 0.15,
+            "omega": 2.0
+          },
+          "expected": {
+            "y": -0.864099
+          },
+          "raw_values": {
+            "y": "-0.864099"
+          },
+          "input_units": {},
+          "output_units": {
+            "y": "m"
+          },
+          "tolerances": {
+            "y": {
+              "absolute": 1e-05,
+              "relative": 0.0,
+              "basis": "Verification uses absolute tolerance 0.000010 m.",
+              "kind": "source-stated"
+            }
+          },
+          "source": {
+            "page": 2,
+            "quote": "training t=1.75 s; y=-0.864099 m; A=1.2; d=0.15; omega=2.0.",
+            "locator": "合成数值表",
+            "status": "text-located"
+          },
+          "independence": "",
+          "note": ""
+        },
+        {
+          "id": "c0-a10",
+          "label": "validation: t=0.35s",
+          "kind": "A",
+          "role": "validation",
+          "inputs": {
+            "t": 0.35,
+            "A": 1.2,
+            "d": 0.15,
+            "omega": 2.0
+          },
+          "expected": {
+            "y": 0.973846
+          },
+          "raw_values": {
+            "y": "0.973846"
+          },
+          "input_units": {},
+          "output_units": {
+            "y": "m"
+          },
+          "tolerances": {
+            "y": {
+              "absolute": 1e-05,
+              "relative": 0.0,
+              "basis": "Verification uses absolute tolerance 0.000010 m.",
+              "kind": "source-stated"
+            }
+          },
+          "source": {
+            "page": 2,
+            "quote": "validation t=0.35 s; y=0.973846 m; A=1.2; d=0.15; omega=2.0.",
+            "locator": "合成数值表",
+            "status": "text-located"
+          },
+          "independence": "原文声明与训练工况分离。",
+          "note": ""
+        },
+        {
+          "id": "c0-a11",
+          "label": "validation: t=0.95s",
+          "kind": "A",
+          "role": "validation",
+          "inputs": {
+            "t": 0.95,
+            "A": 1.2,
+            "d": 0.15,
+            "omega": 2.0
+          },
+          "expected": {
+            "y": -0.358573
+          },
+          "raw_values": {
+            "y": "-0.358573"
+          },
+          "input_units": {},
+          "output_units": {
+            "y": "m"
+          },
+          "tolerances": {
+            "y": {
+              "absolute": 1e-05,
+              "relative": 0.0,
+              "basis": "Verification uses absolute tolerance 0.000010 m.",
+              "kind": "source-stated"
+            }
+          },
+          "source": {
+            "page": 2,
+            "quote": "validation t=0.95 s; y=-0.358573 m; A=1.2; d=0.15; omega=2.0.",
+            "locator": "合成数值表",
+            "status": "text-located"
+          },
+          "independence": "原文声明与训练工况分离。",
+          "note": ""
+        },
+        {
+          "id": "c0-a12",
+          "label": "validation: t=1.55s",
+          "kind": "A",
+          "role": "validation",
+          "inputs": {
+            "t": 1.55,
+            "A": 1.2,
+            "d": 0.15,
+            "omega": 2.0
+          },
+          "expected": {
+            "y": -0.965333
+          },
+          "raw_values": {
+            "y": "-0.965333"
+          },
+          "input_units": {},
+          "output_units": {
+            "y": "m"
+          },
+          "tolerances": {
+            "y": {
+              "absolute": 1e-05,
+              "relative": 0.0,
+              "basis": "Verification uses absolute tolerance 0.000010 m.",
+              "kind": "source-stated"
+            }
+          },
+          "source": {
+            "page": 2,
+            "quote": "validation t=1.55 s; y=-0.965333 m; A=1.2; d=0.15; omega=2.0.",
+            "locator": "合成数值表",
+            "status": "text-located"
+          },
+          "independence": "原文声明与训练工况分离。",
+          "note": ""
+        }
+      ],
+      "directions": [
+        {
+          "title": "联合标定幅值与阻尼修正",
+          "mechanism": "在原模型接口中加入 s 和 delta，以四个训练工况拟合。",
+          "test": "使用原文明确留出的工况比较误差，并检查 s=1、delta=0 恢复原基准。"
+        }
+      ],
+      "gaps": [
+        "本示例全为合成数据，没有真实工程适用性或真实文献查新证据。"
+      ]
+    }
+  },
+  "program": {
+    "code": "import math\nimport numpy as np\nfrom scipy.integrate import solve_ivp\nfrom scipy.optimize import least_squares\n\ndef _solve(inputs, scale=1.0, adjustment=0.0):\n    t=float(inputs['t']); a=float(inputs['A'])*scale\n    damping=float(inputs['d'])+adjustment; omega=float(inputs['omega'])\n    if t == 0.0: return a\n    def rhs(time, state):\n        return [state[1], -2*damping*state[1]-(damping*damping+omega*omega)*state[0]]\n    sol=solve_ivp(rhs,(0,t),[a,-damping*a],method='DOP853',rtol=1e-11,atol=1e-12,t_eval=[t])\n    if not sol.success: raise ValueError(sol.message)\n    return float(sol.y[0,-1])\n\ndef baseline(inputs):\n    return {'y':_solve(inputs)}\n\ndef revised(inputs, parameters):\n    return {'y':_solve(inputs,float(parameters['amplitude_scale']),float(parameters['damping_adjust']))}\n\ndef fit(training):\n    def residual(parameters):\n        return np.array([_solve(row['inputs'],float(parameters[0]),float(parameters[1]))-float(row['expected']['y']) for row in training])\n    fitted=least_squares(residual,[1.0,0.0],bounds=([0.5,-0.1],[2.0,0.5]),gtol=1e-12,ftol=1e-12,xtol=1e-12)\n    if not fitted.success: raise ValueError(fitted.message)\n    return {'amplitude_scale':float(fitted.x[0]),'damping_adjust':float(fitted.x[1])}\n",
+    "description": "按原文 DOP853 方法实际求解二阶微分方程，联合标定两个参数，再独立比较数值输出。",
+    "default_parameters": {
+      "amplitude_scale": 1.0,
+      "damping_adjust": 0.0
+    },
+    "rollback_parameters": {
+      "amplitude_scale": 1.0,
+      "damping_adjust": 0.0
+    },
+    "case_ids": [
+      "c0-a0",
+      "c0-a1",
+      "c0-a2",
+      "c0-a3",
+      "c0-a4",
+      "c0-a5",
+      "c0-a6",
+      "c0-a7",
+      "c0-a8",
+      "c0-a9",
+      "c0-a10",
+      "c0-a11",
+      "c0-a12"
+    ],
+    "matlab_files": {
+      "baseline.m": "function out=baseline(inputs)\nt=inputs.t; a=inputs.A; d=inputs.d; w=inputs.omega;\nif t==0, value=a; else\n [~, y]=ode45(@(t,y)[y(2);-2*d*y(2)-(d*d+w*w)*y(1)],[0,t],[a;-d*a],odeset('RelTol',1e-11,'AbsTol',1e-12)); value=y(end,1);\nend\nout=struct('y',value);\nend\n",
+      "revised.m": "function out=revised(inputs,parameters)\ninputs.A=inputs.A*parameters.amplitude_scale;\ninputs.d=inputs.d+parameters.damping_adjust;\nout=baseline(inputs);\nend\n",
+      "fit_model.m": "function p=fit_model(training)\nparams=fminsearch(@(v)err(v,training),[1,0],optimset('TolX',1e-10,'TolFun',1e-12,'Display','off'));\np=struct('amplitude_scale',params(1),'damping_adjust',params(2));\nend\nfunction value=err(v,training)\nvalue=0;\nfor i=1:numel(training)\n y=revised(training(i).inputs,struct('amplitude_scale',v(1),'damping_adjust',v(2)));\n value=value+(y.y-training(i).expected.y)^2;\nend\nend\n"
+    },
+    "notes": [
+      "示例拆解与代码为明确标注的预置内容，不声称由本次 AI 生成。",
+      "MATLAB 采用 ode45；尚未在本机 MATLAB 中执行，需单独核对。"
+    ]
+  }
+}

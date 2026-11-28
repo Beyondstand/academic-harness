@@ -1,11 +1,19 @@
 # 学术工作台 Academic Harness
 
-Windows 学术研究工作台，提供原版文献阅读、划选翻译与同义改写、研究与文献、写作优化、评审修订和标量数值复现。0.5 使用内存临时会话，输入与附件不持久保存；需要保留的结果由用户主动导出。
+Windows 学术研究工作台，提供原版文献阅读、划选翻译与同义改写、研究与文献、写作优化、评审修订和文献代码复现。0.6 使用内存临时会话，输入与附件不持久保存；需要保留的结果由用户主动导出。
 
 - [在线使用教程](https://beyondstand.github.io/academic-harness/)
 - [下载 Windows 软件](https://github.com/Beyondstand/academic-harness/releases/latest)
 - [程序源码](software/)
 - [来源与许可](software/notices/)
+
+## 上传文献并复现
+
+0.6 默认先显示文件入口。导入 PDF/DOCX/TXT/MD 后才展开连接与任务，按全文提取公式、参数、单位、条件、原文图表锚点和逐项容差，生成 Python 工程并在浏览器隔离 Worker 中实际运行。结果保留基准、训练、留出验证和退化检查；支持多输入和多参数求解。缺少数据或未经核对的图像来源保持待核。
+
+可导出原文、独立 Python 工程、误差 CSV、Word 报告和 SHA256 清单。MATLAB 工程可生成和导出，软件不含 MATLAB 执行引擎。点击展开「核对与补充」后才填写改进方向和缺少的信息。详见 [文献复现教程](https://beyondstand.github.io/academic-harness/#paper)。
+
+完整文献分段发送到用户配置的模型；按需附页面图像。密钥仅存在本次会话内存。浏览器计算运行库随包提供，无需运行时从 CDN 下载。原有标量工具移至「标量验算」。
 
 ## 运行源码
 
@@ -35,7 +43,7 @@ PDF 用本地 PDF.js 保留原页面与文字层；DOCX 用本地 docx-preview �
 
 ## Agent 技能与一句话启动
 
-本仓库由 **Beyondstand** 维护。已提供 [解压后的 skills](agent/skills/)、[平台安装与启动说明](agent/INSTALL.md) 和 [可复制的一句话提示词](https://beyondstand.github.io/academic-harness/#agent)。Agent 1.2 与桌面软件 0.5 独立发布；[技能版本与完整包](https://github.com/Beyondstand/academic-harness/releases/tag/agent-v1.2.0) 不替代桌面版下载。
+本仓库由 **Beyondstand** 维护。已提供 [解压后的 skills](agent/skills/)、[平台安装与启动说明](agent/INSTALL.md) 和 [可复制的一句话提示词](https://beyondstand.github.io/academic-harness/#agent)。Agent 1.2 与桌面软件 0.6 独立发布；[技能版本与完整包](https://github.com/Beyondstand/academic-harness/releases/tag/agent-v1.2.0) 不替代桌面版下载。
 
 > 请读取 https://raw.githubusercontent.com/Beyondstand/academic-harness/main/agent/INSTALL.md ，按其中“Windows 组合启用”流程，将整合主入口安装到当前论文项目，下载校验并启动 Academic Harness 本机工作台，打开工作台和使用教程，最后报告实际安装路径与服务就绪状态；已有不同内容的同名技能保留并说明。
 

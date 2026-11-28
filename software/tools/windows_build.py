@@ -12,7 +12,7 @@ import sys
 import zipfile
 
 
-DEPENDENCIES = ("pypdf", "python-docx", "lxml", "typing-extensions", "Pillow")
+DEPENDENCIES = ("pypdf", "python-docx", "lxml", "typing-extensions", "Pillow", "latex2mathml", "mathml2omml")
 OMIT_STDLIB = {"ensurepip", "idlelib", "lib2to3", "test", "tkinter", "turtledemo", "venv", "site-packages"}
 
 

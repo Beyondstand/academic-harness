@@ -40,7 +40,7 @@ const http = require('node:http');
   await page.mouse.move(box.x+1,box.y+box.height/2);await page.mouse.down();await page.mouse.move(box.x+box.width-1,box.y+box.height/2,{steps:18});await page.mouse.up();
  }
  try{
-  await page.goto(url);await page.locator('.overview-copy h1').waitFor();await page.screenshot({path:path.join(out,'overview.png')});await page.getByRole('button',{name:'文献阅读',exact:true}).click();
+  await page.goto(url);await page.locator('#paper-drop').waitFor();await page.screenshot({path:path.join(out,'overview.png')});await page.getByRole('button',{name:'文献阅读',exact:true}).click();
   await page.getByRole('button',{name:'打开合成示例 PDF',exact:true}).click();
   await page.locator('.textLayer span').first().waitFor();
   assert.equal(await page.locator('#reader-page-count').innerText(),'/ 2');

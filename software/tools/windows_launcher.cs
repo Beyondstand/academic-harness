@@ -14,7 +14,7 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("Academic Harness")]
 [assembly: AssemblyProduct("Academic Harness")]
 [assembly: AssemblyDescription("本地学术复现工作台")]
-[assembly: AssemblyVersion("0.5.0.0")]
+[assembly: AssemblyVersion("0.6.0.0")]
 
 internal static class Launcher
 {
