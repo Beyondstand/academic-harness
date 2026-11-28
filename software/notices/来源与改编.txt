@@ -1,0 +1,5 @@
+写作优化依据用户提供的 Academic Humanizer 0.3.3 文档改编。来源 https://github.com/AIScientists-Dev/academic-humanizer
+研究模块依据用户提供的 Academic Research Skills 说明改编。Based on Academic Research Skills by Cheng-I Wu
+https://github.com/Imbad0202/academic-research-skills
+相关材料采用 CC-BY-NC 4.0。https://creativecommons.org/licenses/by-nc/4.0/
+本地规则、资料库、筛选统计、版本与阶段记录由本程序实现。模型任务为按所附方法编写的辅助工作流。

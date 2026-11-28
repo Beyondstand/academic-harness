@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="harness-token" content="__HARNESS_TOKEN__">
+  <meta name="harness-session" content="__HARNESS_SESSION__">
+  <meta name="color-scheme" content="light">
+  <title>学术工作台</title>
+  <link href="/static/styles.css" rel="stylesheet">
+  <link href="/static/studio.css" rel="stylesheet">
+  <link href="/static/theme.css" rel="stylesheet">
+  <script defer src="/static/studio.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div class="workspace" id="workspace" aria-busy="true">
+    <aside class="rail" id="rail"></aside>
+    <div class="application">
+      <header id="masthead" class="masthead"></header>
+      <main id="main" class="main">
+        <p class="loading" role="status">正在开启临时会话…</p>
+      </main>
+    </div>
+  </div>
+  <dialog id="dialog" class="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="notification" class="notification" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

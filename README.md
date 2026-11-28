@@ -1,0 +1,26 @@
+# 学术工作台 Academic Harness
+
+Windows 学术研究工作台，提供研究与文献、写作优化、评审修订和标量数值复现。0.3 使用内存临时会话，输入与附件不持久保存；需要保留的结果由用户主动导出。
+
+- [在线使用教程](https://beyondstand.github.io/academic-harness/)
+- [下载 Windows 软件](https://github.com/Beyondstand/academic-harness/releases/latest)
+- [程序源码](software/)
+- [来源与许可](software/notices/)
+
+## 运行源码
+
+需要 Python 3.12 或更新版本。在 `software` 中安装 `requirements.txt`，然后运行 `python -B app.py`。本机浏览器会自动打开工作台。
+
+程序支持 OpenAI 兼容服务。自动改写、研究生成和辅助评审需要配置服务，本地规则检查、筛选、数值计算和导出可独立使用。
+
+## 内容处理
+
+项目、原稿、附件、版本和计算结果仅在内存中处理。刷新、清空或正常离开页面会清除会话；异常失联超过 120 秒自动清空。软件首页只支持一个工作会话，新打开首页会清空前一个会话。外部模型和 Crossref 按其自身政策处理主动请求。运行库缓存不包含用户输入。旧版数据不读取或自动删除。
+
+## 教程发布
+
+纯静态 HTML/CSS/JavaScript，使用相对路径，无构建依赖、内容上传、分析脚本或浏览器存储。GitHub Pages 发布源设为 `main` 分支的 `/docs` 目录即可。参见 [GitHub 官方配置说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
+
+## 来源与范围
+
+写作方法改编自 AIScientists-Dev 的 Academic Humanizer（MIT）。研究工作流基于 Academic Research Skills by Cheng-I Wu（CC-BY-NC 4.0），改编内容限非商业使用。完整许可见 notices。原仓库完整多代理编排和跨模型独立裁判尚未移植，模型结果仍需作者核查。
