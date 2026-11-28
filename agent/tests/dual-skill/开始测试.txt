@@ -1,0 +1,8 @@
+双能力数值验收
+把“待测材料”及本轮“提示词”交给新的测试对话；不要先给“验收用”中的答案。
+按 01 → 02 → 03 顺序完成评估、复现改进和写作审查，结果写到自己新建的“提交结果”目录。
+冻结模型参数后，在本目录运行：
+python "验收用/check_submission.py" --submission "提交结果" --skill-root "../../skills/dashixiong-research-supervisor" --output "提交结果/检查结果.json"
+Windows 也可将 python 改为 py -3。检查器会执行测试对话交付的 predict.py 和 calibrate.py；请在独立测试项目中核对并运行。
+数值自动检查通过后，再按“人工验收标准.txt”检查候选判断、证据边界和真实工具加载记录。
+本算例为合成 p-y 弹簧，不证明真实论文或其他模型已复现。容差只用于这个合成案例。

@@ -1,0 +1,2 @@
+维护者：Beyondstand。软件与教程：https://beyondstand.github.io/academic-harness/
+本次仅为上游 SKILL.md 追加明确标记的软件介绍；原始出处、原作者许可和资源保留。Supervisor 衍生部分依 CC BY-NC-SA 4.0；drawio-reconstruction 原项目仍按其 MIT 许可。此补充不表示上游作者背书。

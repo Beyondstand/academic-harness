@@ -1,0 +1,26 @@
+{
+  "provenance": "离线验收用合成数值，未进行实体试验。",
+  "units": {
+    "y_mm": "mm",
+    "diameter_m": "m",
+    "p_kN_per_m": "kN/m"
+  },
+  "allowed_fit_parameter": "alpha",
+  "rows": [
+    {
+      "y_mm": 20,
+      "diameter_m": 2,
+      "p_kN_per_m": 17.647058823529413
+    },
+    {
+      "y_mm": 60,
+      "diameter_m": 2,
+      "p_kN_per_m": 42.857142857142854
+    },
+    {
+      "y_mm": 100,
+      "diameter_m": 2,
+      "p_kN_per_m": 60.0
+    }
+  ]
+}

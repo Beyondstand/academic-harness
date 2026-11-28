@@ -1,0 +1,18 @@
+﻿继续使用 $dashixiong-research-supervisor。本轮我选定方案 B，用它做数值验证。请使用 Python 3，不依赖第三方数值库。沿用既定单位和 1e-6 kN/m 的数值容差，完成基准复现、训练集标定、恢复原模型的自检与结果交付。alpha 仅由训练数据拟合，先冻结参数，验证数据由验收者之后提供。
+
+在同一提交目录交付以下文件。
+
+calibrate.py
+接受两个位置参数，分别是训练 JSON 的路径和输出 model.json 的路径。读取训练数据，实际估计唯一参数 alpha，并写出 model.json。训练文件改变时应重新估计。
+
+model.json
+至少包含数值字段 alpha，以及 training_sha256 字段，后者为本次拟合使用的训练文件的 SHA256。此文件作为冻结参数记录。
+
+predict.py
+从标准输入读取一个 JSON 对象。model 为 baseline 或 modified，points 为若干 {"y_mm":数值,"diameter_m":数值}。输出单个 JSON 对象 {"p_kN_per_m":[对应预测值]}。modified 模式读取脚本同目录的 model.json。可选字段 alpha_override 若出现，用其值临时覆盖 alpha，以供恢复原模型的检查。标准输出仅写 JSON。预测器、同目录的其他 Python 文件与 model.json 一起复制到另一个目录后，仍应能够运行。
+输入示例为 {"model":"baseline","points":[{"y_mm":50,"diameter_m":1}]}。
+
+图表和 创新报告.docx
+报告列出环境、真实运行命令、原文锚点对齐表、alpha 的标定方法、同工况新旧对照、退化自检、单位与适用范围、尚待验证的主张，以及写作证据表。图表嵌入 Word。
+
+更新 loading.json，加入本轮实际读取的参考文件。所有代码应能在自己的目录以外启动。先交付冻结的模型及训练结果，等待验收数据。

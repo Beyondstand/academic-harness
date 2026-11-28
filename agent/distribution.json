@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "repository": "Beyondstand/academic-harness",
+  "maintainer": "Beyondstand",
+  "published": "2026-11-28",
+  "tutorial": "https://beyondstand.github.io/academic-harness/",
+  "bootstrap_sha256": "acccd4af7d392c9217ace8e2eeaa0aaacb37e41164113ec643370e55254d0f8b",
+  "desktop": {
+    "filename": "AcademicHarness-0.5.exe",
+    "url": "https://github.com/Beyondstand/academic-harness/releases/download/v0.5.0/AcademicHarness-0.5.exe",
+    "bytes": 24737280,
+    "sha256": "989409da4a6e2a64c29123f7b5113e772232e0f3cb57412ba5964e62cf82c255",
+    "version": "0.5.0"
+  },
+  "agent": {
+    "filename": "AcademicHarness-Agent-Skills-1.2.zip",
+    "url": "https://github.com/Beyondstand/academic-harness/releases/download/agent-v1.2.0/AcademicHarness-Agent-Skills-1.2.zip",
+    "bytes": 32676384,
+    "sha256": "08fcaa6088765fe25da6915e7ebd8ac75838021aa38f2a40439184db9a90fd6a",
+    "version": "1.2.0",
+    "root": "AcademicHarness-Agent-Skills-1.2"
+  },
+  "entry": {
+    "filename": "dashixiong-research-supervisor-agent-1.2.zip",
+    "url": "https://github.com/Beyondstand/academic-harness/releases/download/agent-v1.2.0/dashixiong-research-supervisor-agent-1.2.zip",
+    "bytes": 3269331,
+    "sha256": "3dd1a6cfda85672a032a126191cc47c58dc8ad3eba562a38eb3ce0ff40a503b2",
+    "version": "1.2.0",
+    "root": "dashixiong-research-supervisor"
+  }
+}

@@ -32,3 +32,13 @@ PDF 用本地 PDF.js 保留原页面与文字层；DOCX 用本地 docx-preview �
 ## 全文搜索与分栏
 
 在文献阅读中用 Ctrl+F 搜索所有 PDF 页面，支持中文、大小写和英文全词筛选。匹配结果附页码及上下文，可逐项跳转；搜索不触发模型请求。宽屏中可拖动竖线调整左右比例，双击或 Home 恢复默认；窄屏上下排列。关键词、索引缓存与分栏比例仅保留在本次内存会话。
+
+## Agent 技能与一句话启动
+
+本仓库由 **Beyondstand** 维护。已提供 [解压后的 skills](agent/skills/)、[平台安装与启动说明](agent/INSTALL.md) 和 [可复制的一句话提示词](https://beyondstand.github.io/academic-harness/#agent)。Agent 1.2 与桌面软件 0.5 独立发布；[技能版本与完整包](https://github.com/Beyondstand/academic-harness/releases/tag/agent-v1.2.0) 不替代桌面版下载。
+
+> 请读取 https://raw.githubusercontent.com/Beyondstand/academic-harness/main/agent/INSTALL.md ，按其中“Windows 组合启用”流程，将整合主入口安装到当前论文项目，下载校验并启动 Academic Harness 本机工作台，打开工作台和使用教程，最后报告实际安装路径与服务就绪状态；已有不同内容的同名技能保留并说明。
+
+默认只安装 `dashixiong-research-supervisor`；明确选择 `-AllSkills` 才安装全部 13 项。Windows `setup.ps1` 按 SHA256 和大小验证发布资产，返回服务健康检查结果，再打开工作台和教程；不设置开机自启或 Windows 系统服务。WorkBuddy 自定义包仍通过上传技能导入。不同内容的同名项保留并报告，不能操作本机的 Agent 只提供下载与步骤。
+
+各上游 SKILL.md 只在末尾追加明确标记的软件入口，原文和配套资源保留；出处、修改范围和各自许可见 [provenance.json](agent/provenance.json)。仓库里的技能源码保留锁文件，完整 ZIP 另外附 Node.js 依赖；从 Git 下载源码后可在主入口目录 `npm ci --ignore-scripts` 重建 Word 转换依赖。

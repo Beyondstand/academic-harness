@@ -1,0 +1,1018 @@
+{
+  "bundle_version": "agent-1.2",
+  "prepared": "2026-11-28",
+  "main_skill": "dashixiong-research-supervisor",
+  "upstream": [
+    {
+      "name": "drawio-reconstruction",
+      "source_path": "others/drawio-reconstruction",
+      "commit": "364d96236dab51eacbeb45bcfb56ebd7e3938d5c"
+    },
+    {
+      "name": "rebuttal-guidance",
+      "source_path": "others/rebuttal-guidance",
+      "commit": "364d96236dab51eacbeb45bcfb56ebd7e3938d5c"
+    },
+    {
+      "name": "benchmark-paper-template",
+      "source_path": "skills/benchmark-paper-template",
+      "commit": "364d96236dab51eacbeb45bcfb56ebd7e3938d5c"
+    },
+    {
+      "name": "deep-research",
+      "source_path": "skills/deep-research",
+      "commit": "364d96236dab51eacbeb45bcfb56ebd7e3938d5c"
+    },
+    {
+      "name": "figure-designer",
+      "source_path": "skills/figure-designer",
+      "commit": "364d96236dab51eacbeb45bcfb56ebd7e3938d5c"
+    },
+    {
+      "name": "idea-evaluator",
+      "source_path": "skills/idea-evaluator",
+      "commit": "364d96236dab51eacbeb45bcfb56ebd7e3938d5c"
+    },
+    {
+      "name": "intro-drafter",
+      "source_path": "skills/intro-drafter",
+      "commit": "364d96236dab51eacbeb45bcfb56ebd7e3938d5c"
+    },
+    {
+      "name": "paper-polish",
+      "source_path": "skills/paper-polish",
+      "commit": "364d96236dab51eacbeb45bcfb56ebd7e3938d5c"
+    },
+    {
+      "name": "paper-writer",
+      "source_path": "skills/paper-writer",
+      "commit": "364d96236dab51eacbeb45bcfb56ebd7e3938d5c"
+    },
+    {
+      "name": "pre-submission-reviewer",
+      "source_path": "skills/pre-submission-reviewer",
+      "commit": "364d96236dab51eacbeb45bcfb56ebd7e3938d5c"
+    },
+    {
+      "name": "tech-paper-template",
+      "source_path": "skills/tech-paper-template",
+      "commit": "364d96236dab51eacbeb45bcfb56ebd7e3938d5c"
+    },
+    {
+      "name": "vibe-research-workflow",
+      "source_path": "skills/vibe-research-workflow",
+      "commit": "364d96236dab51eacbeb45bcfb56ebd7e3938d5c"
+    }
+  ],
+  "sources_note": "skills/dashixiong-research-supervisor/references/sources.md",
+  "upstream_files": [
+    {
+      "upstream_path": "others/drawio-reconstruction/.gitignore",
+      "bundle_path": "skills/drawio-reconstruction/.gitignore",
+      "original_git_blob_sha1": "466f8d326a962e2cdab5e9f71f07554311dae523",
+      "original_bytes": 262,
+      "original_sha256": "73b943349cdedc959577ff6ac1089c54a6f69e7a246686967af8d195fe9142e2",
+      "sha256": "73b943349cdedc959577ff6ac1089c54a6f69e7a246686967af8d195fe9142e2",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/LICENSE",
+      "bundle_path": "skills/drawio-reconstruction/LICENSE",
+      "original_git_blob_sha1": "47c7a5678977e445cc2d340c12628207c8c28ff1",
+      "original_bytes": 1074,
+      "original_sha256": "bfbb06eedaf5ab909b115b901bdc15942969f2bd51c71aee6ab9b6b84f22f0b8",
+      "sha256": "bfbb06eedaf5ab909b115b901bdc15942969f2bd51c71aee6ab9b6b84f22f0b8",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/README.md",
+      "bundle_path": "skills/drawio-reconstruction/README.md",
+      "original_git_blob_sha1": "e58c70e8aac0f13fc5f1a75f2de49ae5eba98225",
+      "original_bytes": 8964,
+      "original_sha256": "f188d8bb73ed79ac3075e7fa5e9f110922fefa19070076c6edb8ffe07c5d6b3a",
+      "sha256": "f188d8bb73ed79ac3075e7fa5e9f110922fefa19070076c6edb8ffe07c5d6b3a",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/README.zh-CN.md",
+      "bundle_path": "skills/drawio-reconstruction/README.zh-CN.md",
+      "original_git_blob_sha1": "a88f8408a69c5cd190de053a8df15dbc8461c2bb",
+      "original_bytes": 8623,
+      "original_sha256": "46901338d9b10bd443b0d9c20c06508f1a110ab03a293145c005b6d5722f1068",
+      "sha256": "46901338d9b10bd443b0d9c20c06508f1a110ab03a293145c005b6d5722f1068",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/SKILL.md",
+      "bundle_path": "skills/drawio-reconstruction/SKILL.md",
+      "original_git_blob_sha1": "dac2814455ddf7de3b652461509b1607974170c3",
+      "original_bytes": 21671,
+      "original_sha256": "ccc4e5fa5ccd4d7f8a33f88c241d8df2e951f015d2dadfbaa5506d323ea38441",
+      "sha256": "4cd8a14f6ab37c8538e2d86f21fdc9c82e0504321212d6882a224bfc7ce8935f",
+      "change": "maintainer section appended; exact upstream prefix preserved"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/agents/openai.yaml",
+      "bundle_path": "skills/drawio-reconstruction/agents/openai.yaml",
+      "original_git_blob_sha1": "5f3ee9533b48163e9abbb103d99c9fca56b6a202",
+      "original_bytes": 302,
+      "original_sha256": "c6d8775d6a5e744179378ef50de84727275624e5c6574b97731288c50adda206",
+      "sha256": "c6d8775d6a5e744179378ef50de84727275624e5c6574b97731288c50adda206",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/assets/cases/data_lake_drawio.png",
+      "bundle_path": "skills/drawio-reconstruction/assets/cases/data_lake_drawio.png",
+      "original_git_blob_sha1": "601dbdec3f3c7dc670642281c9f96f5c4acee954",
+      "original_bytes": 492829,
+      "original_sha256": "a58af6e03d40bb5f61920f48369506684e8d889ab27f34b93278ef47e5fb0dfc",
+      "sha256": "a58af6e03d40bb5f61920f48369506684e8d889ab27f34b93278ef47e5fb0dfc",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/assets/cases/data_lake_original.png",
+      "bundle_path": "skills/drawio-reconstruction/assets/cases/data_lake_original.png",
+      "original_git_blob_sha1": "e902e02e0bb5f03ee0013fb8df220d55b88eea8d",
+      "original_bytes": 1289583,
+      "original_sha256": "b51a8071730abd81ba2a977f882ee9678c3b981ba52261e56caf045e5713c629",
+      "sha256": "b51a8071730abd81ba2a977f882ee9678c3b981ba52261e56caf045e5713c629",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/assets/cases/data_man_drawio.png",
+      "bundle_path": "skills/drawio-reconstruction/assets/cases/data_man_drawio.png",
+      "original_git_blob_sha1": "e6cdfc369ff9bc40bb9d32b0b75467c7bcec0f85",
+      "original_bytes": 651847,
+      "original_sha256": "92a73390088852977d4d606770d451fd34073e1d0cec6a26bba591b124ebd636",
+      "sha256": "92a73390088852977d4d606770d451fd34073e1d0cec6a26bba591b124ebd636",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/assets/cases/data_man_original.png",
+      "bundle_path": "skills/drawio-reconstruction/assets/cases/data_man_original.png",
+      "original_git_blob_sha1": "b271e8b8db787f51701098e501d33cd81c87fb62",
+      "original_bytes": 1875717,
+      "original_sha256": "2a8a1d41a5fba35be07f8968916cf44d607a886fd1f1ac6fcdf6d4e0ece872ed",
+      "sha256": "2a8a1d41a5fba35be07f8968916cf44d607a886fd1f1ac6fcdf6d4e0ece872ed",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/assets/cases/data_sci2_drawio.png",
+      "bundle_path": "skills/drawio-reconstruction/assets/cases/data_sci2_drawio.png",
+      "original_git_blob_sha1": "b847c593060ceec5d93a4610053a70e132b3ed13",
+      "original_bytes": 778923,
+      "original_sha256": "d0390e3a8b5007b628f7137dee30cd38d0a970e9a69823b7e0c0e76ff0e8bbc7",
+      "sha256": "d0390e3a8b5007b628f7137dee30cd38d0a970e9a69823b7e0c0e76ff0e8bbc7",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/assets/cases/data_sci2_original.png",
+      "bundle_path": "skills/drawio-reconstruction/assets/cases/data_sci2_original.png",
+      "original_git_blob_sha1": "69d2b41d6e1c9a24f455f728e217100ca9fac8fc",
+      "original_bytes": 1799262,
+      "original_sha256": "31e76e8db719ed22fec208746f00c24905d9dccc2b92cad8d65d6bba1e6ab77e",
+      "sha256": "31e76e8db719ed22fec208746f00c24905d9dccc2b92cad8d65d6bba1e6ab77e",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/examples/data_lake.drawio",
+      "bundle_path": "skills/drawio-reconstruction/examples/data_lake.drawio",
+      "original_git_blob_sha1": "839b3e5c3e26897cb5011a917ba0e3ac583c24fe",
+      "original_bytes": 380343,
+      "original_sha256": "52ca629c2ea9f31a623b61f567fc5acfe318e858b84a4ebee824cf7c24f70218",
+      "sha256": "52ca629c2ea9f31a623b61f567fc5acfe318e858b84a4ebee824cf7c24f70218",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/examples/data_lake.png",
+      "bundle_path": "skills/drawio-reconstruction/examples/data_lake.png",
+      "original_git_blob_sha1": "e902e02e0bb5f03ee0013fb8df220d55b88eea8d",
+      "original_bytes": 1289583,
+      "original_sha256": "b51a8071730abd81ba2a977f882ee9678c3b981ba52261e56caf045e5713c629",
+      "sha256": "b51a8071730abd81ba2a977f882ee9678c3b981ba52261e56caf045e5713c629",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/examples/data_man.drawio",
+      "bundle_path": "skills/drawio-reconstruction/examples/data_man.drawio",
+      "original_git_blob_sha1": "3e279aaf496ec8eccfe0c158c8fe49ddd7fd8866",
+      "original_bytes": 490095,
+      "original_sha256": "7b0bff7f8e573474cd79ada21ad692d3982270b984397e46d451f6c79c235289",
+      "sha256": "7b0bff7f8e573474cd79ada21ad692d3982270b984397e46d451f6c79c235289",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/examples/data_man.png",
+      "bundle_path": "skills/drawio-reconstruction/examples/data_man.png",
+      "original_git_blob_sha1": "b271e8b8db787f51701098e501d33cd81c87fb62",
+      "original_bytes": 1875717,
+      "original_sha256": "2a8a1d41a5fba35be07f8968916cf44d607a886fd1f1ac6fcdf6d4e0ece872ed",
+      "sha256": "2a8a1d41a5fba35be07f8968916cf44d607a886fd1f1ac6fcdf6d4e0ece872ed",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/examples/data_sci2.drawio",
+      "bundle_path": "skills/drawio-reconstruction/examples/data_sci2.drawio",
+      "original_git_blob_sha1": "0c25623c3b1abac7d29bf334ac893e37871e076a",
+      "original_bytes": 416876,
+      "original_sha256": "fe00c2b1b0df5f8541a084bea99c6a4855c1bd7c87ac36b16999ed74cf30a895",
+      "sha256": "fe00c2b1b0df5f8541a084bea99c6a4855c1bd7c87ac36b16999ed74cf30a895",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/examples/data_sci2.png",
+      "bundle_path": "skills/drawio-reconstruction/examples/data_sci2.png",
+      "original_git_blob_sha1": "69d2b41d6e1c9a24f455f728e217100ca9fac8fc",
+      "original_bytes": 1799262,
+      "original_sha256": "31e76e8db719ed22fec208746f00c24905d9dccc2b92cad8d65d6bba1e6ab77e",
+      "sha256": "31e76e8db719ed22fec208746f00c24905d9dccc2b92cad8d65d6bba1e6ab77e",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/requirements.txt",
+      "bundle_path": "skills/drawio-reconstruction/requirements.txt",
+      "original_git_blob_sha1": "750ca021fa73175124e33c61946265de10901e24",
+      "original_bytes": 13,
+      "original_sha256": "dce978a554b00caca70d59f539d25c61fcc89681e02d7fec42948cd5c3c0a127",
+      "sha256": "dce978a554b00caca70d59f539d25c61fcc89681e02d7fec42948cd5c3c0a127",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/scripts/batch_manifest.py",
+      "bundle_path": "skills/drawio-reconstruction/scripts/batch_manifest.py",
+      "original_git_blob_sha1": "1bcd07d5026d4cca9f41dd9641062d51a283101b",
+      "original_bytes": 4172,
+      "original_sha256": "96df731d152de0a6b7a6fd594978ad02077e9deacfde1f3dc9f9d5b7af02adb9",
+      "sha256": "96df731d152de0a6b7a6fd594978ad02077e9deacfde1f3dc9f9d5b7af02adb9",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/scripts/batch_verify.py",
+      "bundle_path": "skills/drawio-reconstruction/scripts/batch_verify.py",
+      "original_git_blob_sha1": "6decfc4fbe162266ceba89e6d2176f3b802c6477",
+      "original_bytes": 2853,
+      "original_sha256": "0c60633507a77560aeb892c724f76ee19e5ed086fa53a32ba642735972d41402",
+      "sha256": "0c60633507a77560aeb892c724f76ee19e5ed086fa53a32ba642735972d41402",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/scripts/check_drawio.py",
+      "bundle_path": "skills/drawio-reconstruction/scripts/check_drawio.py",
+      "original_git_blob_sha1": "497bd98f2671622d30bff89744211f0a21904f0c",
+      "original_bytes": 11872,
+      "original_sha256": "4d8b8dfccc627eef2c9e9fb308bf5c64ef9377c669570a737f6fcaf41ddad732",
+      "sha256": "4d8b8dfccc627eef2c9e9fb308bf5c64ef9377c669570a737f6fcaf41ddad732",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/scripts/crop_assist.py",
+      "bundle_path": "skills/drawio-reconstruction/scripts/crop_assist.py",
+      "original_git_blob_sha1": "d73f366a0c38eb1713718733421420baf399089e",
+      "original_bytes": 13347,
+      "original_sha256": "38102f26b6f376d377fda1c08df0c4ac57965c12d714bdd5774e260f4f4b51e4",
+      "sha256": "38102f26b6f376d377fda1c08df0c4ac57965c12d714bdd5774e260f4f4b51e4",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/drawio-reconstruction/scripts/export_drawio.py",
+      "bundle_path": "skills/drawio-reconstruction/scripts/export_drawio.py",
+      "original_git_blob_sha1": "cd32efc6c98841ab37d0f19bb27169e2d0633052",
+      "original_bytes": 3378,
+      "original_sha256": "5a277807711fe2759e2b4d6f80a5cce60272b5038871b224989c972cb2386faa",
+      "sha256": "5a277807711fe2759e2b4d6f80a5cce60272b5038871b224989c972cb2386faa",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/rebuttal-guidance/SKILL.md",
+      "bundle_path": "skills/rebuttal-guidance/SKILL.md",
+      "original_git_blob_sha1": "efc3b38f818d63688b176a27e00f3139dadcc1e3",
+      "original_bytes": 5307,
+      "original_sha256": "cdccf6a9f0de1a459cfbc22943dcd351a913140ce459b2477ea0e7c567070a2a",
+      "sha256": "b98d30b9990ac2d6023bc6c2b37d7d89fca627578c759c0774636f7cac46bf99",
+      "change": "maintainer section appended; exact upstream prefix preserved"
+    },
+    {
+      "upstream_path": "others/rebuttal-guidance/references/checklist.md",
+      "bundle_path": "skills/rebuttal-guidance/references/checklist.md",
+      "original_git_blob_sha1": "b88c6ee52696448dc4cc1eb82b9714a490196ae7",
+      "original_bytes": 1944,
+      "original_sha256": "f75a0068584492f3d2285eef0f106c6550f8ba7ae2ffdb9c9b7c5fcd4dd4b058",
+      "sha256": "f75a0068584492f3d2285eef0f106c6550f8ba7ae2ffdb9c9b7c5fcd4dd4b058",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/rebuttal-guidance/references/concern-classification.md",
+      "bundle_path": "skills/rebuttal-guidance/references/concern-classification.md",
+      "original_git_blob_sha1": "35ebfe688f4b0d4444dbfeb5d672ec53287d47a6",
+      "original_bytes": 2260,
+      "original_sha256": "e8f89c71589e601471f1d15428c671c19bbbc2f5021401da3c0a7247948b537e",
+      "sha256": "e8f89c71589e601471f1d15428c671c19bbbc2f5021401da3c0a7247948b537e",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/rebuttal-guidance/references/mindset-library.md",
+      "bundle_path": "skills/rebuttal-guidance/references/mindset-library.md",
+      "original_git_blob_sha1": "ecaeae2fa54d414c4f07b64af397eb2768787090",
+      "original_bytes": 17314,
+      "original_sha256": "00ccdabac80da979db5b4b177548befff1bf0f985dac51321b4d14a8564da90b",
+      "sha256": "00ccdabac80da979db5b4b177548befff1bf0f985dac51321b4d14a8564da90b",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/rebuttal-guidance/references/mindset-matching-heuristics.md",
+      "bundle_path": "skills/rebuttal-guidance/references/mindset-matching-heuristics.md",
+      "original_git_blob_sha1": "cc89f0496f6a737d4a2cb1b79d5eba425beaa219",
+      "original_bytes": 2571,
+      "original_sha256": "9872ee5f0606239c7769cc719d31fce19035c5e4bcd607662ad1a4b91bb6da38",
+      "sha256": "9872ee5f0606239c7769cc719d31fce19035c5e4bcd607662ad1a4b91bb6da38",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/rebuttal-guidance/references/response-templates.md",
+      "bundle_path": "skills/rebuttal-guidance/references/response-templates.md",
+      "original_git_blob_sha1": "0d4958b53e3b7a975359a07ae33a5288e125ed77",
+      "original_bytes": 2528,
+      "original_sha256": "2fd6637e6e2b1458453ef6b644c086952e6c8b9965a439ded258add7efcba3bf",
+      "sha256": "2fd6637e6e2b1458453ef6b644c086952e6c8b9965a439ded258add7efcba3bf",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "others/rebuttal-guidance/references/strategy-dimensions.md",
+      "bundle_path": "skills/rebuttal-guidance/references/strategy-dimensions.md",
+      "original_git_blob_sha1": "ac36b05de0804ed1632d170c2e3c995174ac66d1",
+      "original_bytes": 2491,
+      "original_sha256": "c7e268146540a07976cfaa5461591aa87071690a88afa6e94c12e1c9e895461b",
+      "sha256": "c7e268146540a07976cfaa5461591aa87071690a88afa6e94c12e1c9e895461b",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/benchmark-paper-template/SKILL.md",
+      "bundle_path": "skills/benchmark-paper-template/SKILL.md",
+      "original_git_blob_sha1": "4227ab6ffe116bc302eb2b40084b2ef91ab2de03",
+      "original_bytes": 11190,
+      "original_sha256": "0444a6316efd97657f575ddc0bc299b340e1b1ffbd127fc773e35b202dab77ef",
+      "sha256": "c11d3c8d070e4366f15fd7bd333ffb40a92141785d1311fec80733a9b1faa609",
+      "change": "maintainer section appended; exact upstream prefix preserved"
+    },
+    {
+      "upstream_path": "skills/benchmark-paper-template/references/benchmark-design.md",
+      "bundle_path": "skills/benchmark-paper-template/references/benchmark-design.md",
+      "original_git_blob_sha1": "c78e807a7e67356bf1747dc849f1830392974a4e",
+      "original_bytes": 7558,
+      "original_sha256": "07ca889ca80de03ea7fc6f586e4efb3460a93f89542d07c689ce45283a1bfbb5",
+      "sha256": "07ca889ca80de03ea7fc6f586e4efb3460a93f89542d07c689ce45283a1bfbb5",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/benchmark-paper-template/references/checklist.md",
+      "bundle_path": "skills/benchmark-paper-template/references/checklist.md",
+      "original_git_blob_sha1": "505ff71a4482fb936cfa5df59cbe4f09e33f3d66",
+      "original_bytes": 6934,
+      "original_sha256": "2bcd4df5198891689f3817973638418c7dc8f547ef515e9fde365d1193af5b12",
+      "sha256": "2bcd4df5198891689f3817973638418c7dc8f547ef515e9fde365d1193af5b12",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/benchmark-paper-template/references/construction-pipeline.md",
+      "bundle_path": "skills/benchmark-paper-template/references/construction-pipeline.md",
+      "original_git_blob_sha1": "db206ed63b2118674659a4423fd6420797c78b32",
+      "original_bytes": 6357,
+      "original_sha256": "714c23cecfd952368911ba71c0c65f713d2954641090a8d942d0dde3fdc61e6a",
+      "sha256": "714c23cecfd952368911ba71c0c65f713d2954641090a8d942d0dde3fdc61e6a",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/benchmark-paper-template/references/experiments.md",
+      "bundle_path": "skills/benchmark-paper-template/references/experiments.md",
+      "original_git_blob_sha1": "b566e8b653cb3281d6a85cbed0a679d1d615fe6c",
+      "original_bytes": 8218,
+      "original_sha256": "0feab24e92c96e716f4c0ae60dcf385a63d9d58a58bebf09729f067db336db6e",
+      "sha256": "0feab24e92c96e716f4c0ae60dcf385a63d9d58a58bebf09729f067db336db6e",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/benchmark-paper-template/references/gap-analysis.md",
+      "bundle_path": "skills/benchmark-paper-template/references/gap-analysis.md",
+      "original_git_blob_sha1": "9b76c1867d274866db48c204c72de93bfbc01884",
+      "original_bytes": 5467,
+      "original_sha256": "676b1349ddbee6463047c879d1ac44ada2f6b07a313ae6b1045d4384287189d4",
+      "sha256": "676b1349ddbee6463047c879d1ac44ada2f6b07a313ae6b1045d4384287189d4",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/benchmark-paper-template/references/instantiation-template.md",
+      "bundle_path": "skills/benchmark-paper-template/references/instantiation-template.md",
+      "original_git_blob_sha1": "c3ac5bdb7b127caee06f55c299fc25de6db99e9a",
+      "original_bytes": 5327,
+      "original_sha256": "d329085c363eff5192bdff4d9c156e6de310d332e3ccdc56a1f74cee4691c975",
+      "sha256": "d329085c363eff5192bdff4d9c156e6de310d332e3ccdc56a1f74cee4691c975",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/benchmark-paper-template/references/orchestrator-notes.md",
+      "bundle_path": "skills/benchmark-paper-template/references/orchestrator-notes.md",
+      "original_git_blob_sha1": "1bd957b14a204f7dfa776eb962542d579a84818c",
+      "original_bytes": 5263,
+      "original_sha256": "9c2a2b3ea062323b3031bfbf86e0970b3a3571949bc1363ddf472d68f3243bb5",
+      "sha256": "9c2a2b3ea062323b3031bfbf86e0970b3a3571949bc1363ddf472d68f3243bb5",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/benchmark-paper-template/references/paper-structure.md",
+      "bundle_path": "skills/benchmark-paper-template/references/paper-structure.md",
+      "original_git_blob_sha1": "0531d330968b6021c9b9415e89228c510b830b23",
+      "original_bytes": 9906,
+      "original_sha256": "28a5ef1ff1124aca5b0e31c3827bcd2485b9ca090f51763153d39caac00e7370",
+      "sha256": "28a5ef1ff1124aca5b0e31c3827bcd2485b9ca090f51763153d39caac00e7370",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/deep-research/SKILL.md",
+      "bundle_path": "skills/deep-research/SKILL.md",
+      "original_git_blob_sha1": "7042b7e8f4bea7080bb20f7fc484fb2a42db151c",
+      "original_bytes": 9428,
+      "original_sha256": "68078fb2307ec659930ad9d9b2e2cb0932a0ff0a4939875ca6f27bec59004c91",
+      "sha256": "6e6079d1c391dce4ae2d4a04bc7a79e4bdd7a7663385bff504398c1933131a8d",
+      "change": "maintainer section appended; exact upstream prefix preserved"
+    },
+    {
+      "upstream_path": "skills/deep-research/references/citation-protocol.md",
+      "bundle_path": "skills/deep-research/references/citation-protocol.md",
+      "original_git_blob_sha1": "d2f9862fec92a677a049c9d048fd024572ee8e02",
+      "original_bytes": 2107,
+      "original_sha256": "b892b55431215c45273636adf29dd366b44c133b399f91d0ccec20aa0cc833e1",
+      "sha256": "b892b55431215c45273636adf29dd366b44c133b399f91d0ccec20aa0cc833e1",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/deep-research/references/hedge-calibration.md",
+      "bundle_path": "skills/deep-research/references/hedge-calibration.md",
+      "original_git_blob_sha1": "363658390ff2e2ff2ca4d3c65ef15d03f37254d5",
+      "original_bytes": 2009,
+      "original_sha256": "2c4532146056a275a72f030352146125884e4ed60001ed3da8195a8e4fa4ea9c",
+      "sha256": "2c4532146056a275a72f030352146125884e4ed60001ed3da8195a8e4fa4ea9c",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/deep-research/references/output-structure.md",
+      "bundle_path": "skills/deep-research/references/output-structure.md",
+      "original_git_blob_sha1": "84cc1a954dac17db039c0a896fedd626c88fbd0d",
+      "original_bytes": 5938,
+      "original_sha256": "9a2d0d8ae234f00e60b368606384a6fa40267216356cd82ac89bfbb0edd591f1",
+      "sha256": "9a2d0d8ae234f00e60b368606384a6fa40267216356cd82ac89bfbb0edd591f1",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/deep-research/references/quality-gates.md",
+      "bundle_path": "skills/deep-research/references/quality-gates.md",
+      "original_git_blob_sha1": "1effed3eab7a9a96916addfb8058ff60ba0f95df",
+      "original_bytes": 3563,
+      "original_sha256": "ebf05e36a0089c9cc6aa6832696519ec66209300b89b48feac6f93c26f89c568",
+      "sha256": "ebf05e36a0089c9cc6aa6832696519ec66209300b89b48feac6f93c26f89c568",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/deep-research/references/search-strategy.md",
+      "bundle_path": "skills/deep-research/references/search-strategy.md",
+      "original_git_blob_sha1": "1d2f373b68ee74680406cc55336559ec5b7e3cff",
+      "original_bytes": 2161,
+      "original_sha256": "2ff0d8717db690087aeff273984738b68d6904a81f4296cdd24df62901d55311",
+      "sha256": "2ff0d8717db690087aeff273984738b68d6904a81f4296cdd24df62901d55311",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/deep-research/references/self-adversarial.md",
+      "bundle_path": "skills/deep-research/references/self-adversarial.md",
+      "original_git_blob_sha1": "e9cc4149cb255185eae8edf68a967f7abaa8ced5",
+      "original_bytes": 2417,
+      "original_sha256": "a690d9db5860957c228e985338c511ac1a2b7748c0bf00e351f77df8ef06d3d3",
+      "sha256": "a690d9db5860957c228e985338c511ac1a2b7748c0bf00e351f77df8ef06d3d3",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/deep-research/references/synthesis-framework.md",
+      "bundle_path": "skills/deep-research/references/synthesis-framework.md",
+      "original_git_blob_sha1": "ed8837adc25edefde0b8ca006d3f9fbdb77cd0b8",
+      "original_bytes": 4709,
+      "original_sha256": "dfc8e43c8e6700a6baeb4aa5b5313e2e655c1a905ce39d8715784d0ca0170256",
+      "sha256": "dfc8e43c8e6700a6baeb4aa5b5313e2e655c1a905ce39d8715784d0ca0170256",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/figure-designer/SKILL.md",
+      "bundle_path": "skills/figure-designer/SKILL.md",
+      "original_git_blob_sha1": "d2b2ce9b3d8966f0e6b2dc4dc56e213ac55b2f6b",
+      "original_bytes": 7460,
+      "original_sha256": "9fbb0c64cfa238cd5a059a78f9f76e348e7aec9962bab8d56789cf853a4f93df",
+      "sha256": "e57f7d91a3effd839a41984684e46624edbc2f1151e3dc3befd5215049649e49",
+      "change": "maintainer section appended; exact upstream prefix preserved"
+    },
+    {
+      "upstream_path": "skills/figure-designer/references/design-rules.md",
+      "bundle_path": "skills/figure-designer/references/design-rules.md",
+      "original_git_blob_sha1": "f5afde6a0a931d4bf9c0170b93232133665b402e",
+      "original_bytes": 3979,
+      "original_sha256": "088949487c3582e8e70fcfbc016ab393242289f879777fccdd1f845088591f4b",
+      "sha256": "088949487c3582e8e70fcfbc016ab393242289f879777fccdd1f845088591f4b",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/figure-designer/references/experimental-results.md",
+      "bundle_path": "skills/figure-designer/references/experimental-results.md",
+      "original_git_blob_sha1": "55c03dabbb98722e1443c9a80953c5374c7727c2",
+      "original_bytes": 5117,
+      "original_sha256": "537445abb435703baca9c2f0107568923f689bbfc3b8feb5ada2ba88f0777965",
+      "sha256": "537445abb435703baca9c2f0107568923f689bbfc3b8feb5ada2ba88f0777965",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/figure-designer/references/motivated-example.md",
+      "bundle_path": "skills/figure-designer/references/motivated-example.md",
+      "original_git_blob_sha1": "cb1beb2d05889b0c2b8c9df14f6539622f81d833",
+      "original_bytes": 4618,
+      "original_sha256": "b05a774d84604db502506bbe2a7d621d51257f5cbd9d16a85fc463471a5cea85",
+      "sha256": "b05a774d84604db502506bbe2a7d621d51257f5cbd9d16a85fc463471a5cea85",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/figure-designer/references/solution-overview.md",
+      "bundle_path": "skills/figure-designer/references/solution-overview.md",
+      "original_git_blob_sha1": "91e3b292dff8fe1098b63a5565373027232d9bde",
+      "original_bytes": 4893,
+      "original_sha256": "1770b0919bb7622fa6b510fb27279a2989fadfd00bb55f1653c36a84aff467d3",
+      "sha256": "1770b0919bb7622fa6b510fb27279a2989fadfd00bb55f1653c36a84aff467d3",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/figure-designer/references/tools.md",
+      "bundle_path": "skills/figure-designer/references/tools.md",
+      "original_git_blob_sha1": "a6b29cd22893e74fc81f0875ac0f653d336ff640",
+      "original_bytes": 3957,
+      "original_sha256": "96a96208550c033c632b8f625f99f9d014a5d2f6000570bc5f75e53216e9b30f",
+      "sha256": "96a96208550c033c632b8f625f99f9d014a5d2f6000570bc5f75e53216e9b30f",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/idea-evaluator/SKILL.md",
+      "bundle_path": "skills/idea-evaluator/SKILL.md",
+      "original_git_blob_sha1": "3a33e42707471eb0d67f77dc7182fd01830a00e1",
+      "original_bytes": 13603,
+      "original_sha256": "3cac398426aa763f4e1991e6c25df6bd20ef67c271691e702a0c56ea08dd41a5",
+      "sha256": "842f49ebf0e3533689319a0c5d5e226947a2e522f2afdb7844838119366cceb9",
+      "change": "maintainer section appended; exact upstream prefix preserved"
+    },
+    {
+      "upstream_path": "skills/idea-evaluator/references/domain-evaluation-frameworks.md",
+      "bundle_path": "skills/idea-evaluator/references/domain-evaluation-frameworks.md",
+      "original_git_blob_sha1": "f43a46a86fb3fbe740e0953a78c44f20435aafba",
+      "original_bytes": 8951,
+      "original_sha256": "09a9e66316e67870bcf6cc686cd0b6f66995c907a68f95a99d1a2c8aa4d82820",
+      "sha256": "09a9e66316e67870bcf6cc686cd0b6f66995c907a68f95a99d1a2c8aa4d82820",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/idea-evaluator/references/fatal-flaws.md",
+      "bundle_path": "skills/idea-evaluator/references/fatal-flaws.md",
+      "original_git_blob_sha1": "eeaed2f468d41e30fe9c0e6ef7171c954b6f562c",
+      "original_bytes": 8659,
+      "original_sha256": "236dc67ddea96aba2d52b61adb5d0d9f69c05d683d49938914f066d0996e2679",
+      "sha256": "236dc67ddea96aba2d52b61adb5d0d9f69c05d683d49938914f066d0996e2679",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/idea-evaluator/references/five-dimensions.md",
+      "bundle_path": "skills/idea-evaluator/references/five-dimensions.md",
+      "original_git_blob_sha1": "0581393ffb7bee72f7f0f740b04150ffd4b7bde1",
+      "original_bytes": 12621,
+      "original_sha256": "d855620c2587fe7b3ddb01cfe837abb594d960e0b31c2e4c22a9ad10fd393798",
+      "sha256": "d855620c2587fe7b3ddb01cfe837abb594d960e0b31c2e4c22a9ad10fd393798",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/idea-evaluator/references/lifecycle-capability-matching.md",
+      "bundle_path": "skills/idea-evaluator/references/lifecycle-capability-matching.md",
+      "original_git_blob_sha1": "2013412e1ec4d8488fc03a5ac6063bc145a612f8",
+      "original_bytes": 7731,
+      "original_sha256": "1467485ac36508286ae9b41cf2b84ef5d13c063ac68daf2bb45bca4137ee01c2",
+      "sha256": "1467485ac36508286ae9b41cf2b84ef5d13c063ac68daf2bb45bca4137ee01c2",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/idea-evaluator/references/paradigm-elephant.md",
+      "bundle_path": "skills/idea-evaluator/references/paradigm-elephant.md",
+      "original_git_blob_sha1": "6be18c5c2721fff03ee3183ad6e13552ae29285d",
+      "original_bytes": 4715,
+      "original_sha256": "52da00af96b098887b797ec4f20cc5b74f7309a65d02fd7e5f6374fb9dc1057e",
+      "sha256": "52da00af96b098887b797ec4f20cc5b74f7309a65d02fd7e5f6374fb9dc1057e",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/idea-evaluator/references/paradigm-examples.md",
+      "bundle_path": "skills/idea-evaluator/references/paradigm-examples.md",
+      "original_git_blob_sha1": "da61720e8f074c72c737b6f8094fbf2c3011e7b8",
+      "original_bytes": 4976,
+      "original_sha256": "eb755fcda39b399a2d266a282c3b36091ef72d8e9ed49008493be172b62495a4",
+      "sha256": "eb755fcda39b399a2d266a282c3b36091ef72d8e9ed49008493be172b62495a4",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/idea-evaluator/references/paradigm-first-principles.md",
+      "bundle_path": "skills/idea-evaluator/references/paradigm-first-principles.md",
+      "original_git_blob_sha1": "95f0d9ef38557238a19f774795810231934ec358",
+      "original_bytes": 4694,
+      "original_sha256": "c9c6498d8e6aceeb94631f08306e6a54ba43a721fb8a5357d99091ab8e93eb16",
+      "sha256": "c9c6498d8e6aceeb94631f08306e6a54ba43a721fb8a5357d99091ab8e93eb16",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/idea-evaluator/references/paradigm-hamming.md",
+      "bundle_path": "skills/idea-evaluator/references/paradigm-hamming.md",
+      "original_git_blob_sha1": "ed1a8b9f4a6c11940b708bd538f53fdd63ad434e",
+      "original_bytes": 4834,
+      "original_sha256": "775b93e564cf3529a6725b9bc9db1abf24ba7eca0e7a13e5b6667a2cee59cb77",
+      "sha256": "775b93e564cf3529a6725b9bc9db1abf24ba7eca0e7a13e5b6667a2cee59cb77",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/idea-evaluator/references/paradigm-shift-probe.md",
+      "bundle_path": "skills/idea-evaluator/references/paradigm-shift-probe.md",
+      "original_git_blob_sha1": "d375f101963227e2ffd67a376348ba92d4ac004e",
+      "original_bytes": 6290,
+      "original_sha256": "ca2523afea8215bba46398a338135aa78e675bfdf9ff6c89da00052934db8e8a",
+      "sha256": "ca2523afea8215bba46398a338135aa78e675bfdf9ff6c89da00052934db8e8a",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/idea-evaluator/references/paradigm-technology-cycle.md",
+      "bundle_path": "skills/idea-evaluator/references/paradigm-technology-cycle.md",
+      "original_git_blob_sha1": "9368de81204781799669fbb40ad0ff3d5d6277c9",
+      "original_bytes": 4820,
+      "original_sha256": "7eb0b9c3d05f821af093ce7d345ee70545b1a59199359aa1c3b4134b8804912a",
+      "sha256": "7eb0b9c3d05f821af093ce7d345ee70545b1a59199359aa1c3b4134b8804912a",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/idea-evaluator/references/worked-examples.md",
+      "bundle_path": "skills/idea-evaluator/references/worked-examples.md",
+      "original_git_blob_sha1": "0205cb7a127c5a8e887e50d7383ea082adb90531",
+      "original_bytes": 8411,
+      "original_sha256": "10fe5cbfdceb753b07881e24d36148dc2158b349f8e8cf6a480d6f203a6a58af",
+      "sha256": "10fe5cbfdceb753b07881e24d36148dc2158b349f8e8cf6a480d6f203a6a58af",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/intro-drafter/SKILL.md",
+      "bundle_path": "skills/intro-drafter/SKILL.md",
+      "original_git_blob_sha1": "5d3cb2b0c43718939e2e0519335b317e949fc46d",
+      "original_bytes": 9699,
+      "original_sha256": "675e8a97a58a841b04dd9fa061fcc03075e75695aada5c7b23d1c1498435d5a7",
+      "sha256": "8534d60a646a04eef7dcbe79b94af3851e6ff2beda4a0ac1353bdf33ef24c48c",
+      "change": "maintainer section appended; exact upstream prefix preserved"
+    },
+    {
+      "upstream_path": "skills/intro-drafter/references/contribution-patterns.md",
+      "bundle_path": "skills/intro-drafter/references/contribution-patterns.md",
+      "original_git_blob_sha1": "5dcae4b0b70432d32b66f05590ebddb72488c8a0",
+      "original_bytes": 4352,
+      "original_sha256": "6ba9363a364fca4634bb47e9bfffa88f393698afc587bb84c1444d4f84afb6e8",
+      "sha256": "6ba9363a364fca4634bb47e9bfffa88f393698afc587bb84c1444d4f84afb6e8",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/intro-drafter/references/evidence-discipline.md",
+      "bundle_path": "skills/intro-drafter/references/evidence-discipline.md",
+      "original_git_blob_sha1": "9c5c3077b7f51ca9109092d1a44a591a0938ccd0",
+      "original_bytes": 7858,
+      "original_sha256": "63c20c6b783b12b34753a2119bde8812168012e69cda4552988e56fea42fb5ac",
+      "sha256": "63c20c6b783b12b34753a2119bde8812168012e69cda4552988e56fea42fb5ac",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/intro-drafter/references/flowchart.md",
+      "bundle_path": "skills/intro-drafter/references/flowchart.md",
+      "original_git_blob_sha1": "e6079d0b88ba7d47e03f6b84095064f151895e07",
+      "original_bytes": 6914,
+      "original_sha256": "46aebd7605bcea34559644b05e9e1d6e804a87b1ddd9c568541e14ffc5778761",
+      "sha256": "46aebd7605bcea34559644b05e9e1d6e804a87b1ddd9c568541e14ffc5778761",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/intro-drafter/references/paper-types.md",
+      "bundle_path": "skills/intro-drafter/references/paper-types.md",
+      "original_git_blob_sha1": "08faf59bb06f1c8dbdf3ac7f056a9b45468bedf6",
+      "original_bytes": 5769,
+      "original_sha256": "21f1267c85df2b2f3c58572d3794e4edef567ad28f58352350879c16d69c10b2",
+      "sha256": "21f1267c85df2b2f3c58572d3794e4edef567ad28f58352350879c16d69c10b2",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/intro-drafter/references/prose-delivery.md",
+      "bundle_path": "skills/intro-drafter/references/prose-delivery.md",
+      "original_git_blob_sha1": "bf37fe1645ca8415696cfff8c432989aaa74910e",
+      "original_bytes": 3011,
+      "original_sha256": "1a7e60145d6b55e0d42c6e12c02c86b77662fda75f89585ec0449318634c05ee",
+      "sha256": "1a7e60145d6b55e0d42c6e12c02c86b77662fda75f89585ec0449318634c05ee",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/intro-drafter/references/running-example.md",
+      "bundle_path": "skills/intro-drafter/references/running-example.md",
+      "original_git_blob_sha1": "5c7422bd1855dde73610116db221e3f48addde36",
+      "original_bytes": 5091,
+      "original_sha256": "14f08a1da8f3e70ee6f59a36b2c9649b444ad6620d296b9b91e052bf24152655",
+      "sha256": "14f08a1da8f3e70ee6f59a36b2c9649b444ad6620d296b9b91e052bf24152655",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/intro-drafter/references/worked-examples.md",
+      "bundle_path": "skills/intro-drafter/references/worked-examples.md",
+      "original_git_blob_sha1": "e165918a0895952bae27851c85ef08f4269b526e",
+      "original_bytes": 7365,
+      "original_sha256": "ddc22cddd503395f573bbb72aa32696c3c0cbeb939852e326de5a30bf591707b",
+      "sha256": "ddc22cddd503395f573bbb72aa32696c3c0cbeb939852e326de5a30bf591707b",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/paper-polish/SKILL.md",
+      "bundle_path": "skills/paper-polish/SKILL.md",
+      "original_git_blob_sha1": "51c620067f7b37260cc2497b8907a5b1dcd0121a",
+      "original_bytes": 12311,
+      "original_sha256": "fde7964acfea805a399d52da0355dac3139b51be9b2aa456348538c4713f75ce",
+      "sha256": "feb17c15599c5fc1332e4a346e83e9063cc3b0e3e90b81093dc374fc526e9205",
+      "change": "maintainer section appended; exact upstream prefix preserved"
+    },
+    {
+      "upstream_path": "skills/paper-polish/references/academic-phrasebank.md",
+      "bundle_path": "skills/paper-polish/references/academic-phrasebank.md",
+      "original_git_blob_sha1": "fd2055ff4fb36bf35908e5f48f6ab189a3b6f441",
+      "original_bytes": 4559,
+      "original_sha256": "4f199bd39c1810453b41388dd9839b570522512c319922f1a11d7a5029706e57",
+      "sha256": "4f199bd39c1810453b41388dd9839b570522512c319922f1a11d7a5029706e57",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/paper-polish/references/ai-tone-guardrails.md",
+      "bundle_path": "skills/paper-polish/references/ai-tone-guardrails.md",
+      "original_git_blob_sha1": "61507e47816d5118f36354560c56332e141bedbf",
+      "original_bytes": 4512,
+      "original_sha256": "11f8570c540c7502aa95ce799c97be3c6e12dd744ccc2ece774126509e015024",
+      "sha256": "11f8570c540c7502aa95ce799c97be3c6e12dd744ccc2ece774126509e015024",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/paper-polish/references/section-conventions.md",
+      "bundle_path": "skills/paper-polish/references/section-conventions.md",
+      "original_git_blob_sha1": "fc341ef2bb4b971bdd46435a55cce31c5d4f63de",
+      "original_bytes": 4395,
+      "original_sha256": "83348fb3658aee2a09a9ad35e5b0265240371122442431df5a1efdd86d5d58cb",
+      "sha256": "83348fb3658aee2a09a9ad35e5b0265240371122442431df5a1efdd86d5d58cb",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/paper-writer/SKILL.md",
+      "bundle_path": "skills/paper-writer/SKILL.md",
+      "original_git_blob_sha1": "413fca941138306a3cbb96d344ec405f246444d1",
+      "original_bytes": 14013,
+      "original_sha256": "5ac3df38ca0f6a4a2b7600be100a8b1eb65bec7ce96e492682b765c10e158630",
+      "sha256": "8a83883590f814624d6306d36efb7f0396e4b753b8d6a5a7e95384eccb340937",
+      "change": "maintainer section appended; exact upstream prefix preserved"
+    },
+    {
+      "upstream_path": "skills/paper-writer/references/academic-phrasebank.md",
+      "bundle_path": "skills/paper-writer/references/academic-phrasebank.md",
+      "original_git_blob_sha1": "31628b5b474256098207e7ccb04ed53e2b8e4372",
+      "original_bytes": 4548,
+      "original_sha256": "56091882b95163fe63a79da0eed1b6382affdac279f9fd988f69527ee30dfb68",
+      "sha256": "56091882b95163fe63a79da0eed1b6382affdac279f9fd988f69527ee30dfb68",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/paper-writer/references/ai-tone-guardrails.md",
+      "bundle_path": "skills/paper-writer/references/ai-tone-guardrails.md",
+      "original_git_blob_sha1": "25d0678f168ad4b62f58ab5690d37229fc21dfc7",
+      "original_bytes": 4500,
+      "original_sha256": "2fd3f8960f0ffe34469145e42162f866f37da2980a1d6636be6cb6357da00023",
+      "sha256": "2fd3f8960f0ffe34469145e42162f866f37da2980a1d6636be6cb6357da00023",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/paper-writer/references/citation-style.md",
+      "bundle_path": "skills/paper-writer/references/citation-style.md",
+      "original_git_blob_sha1": "2df1e4c3931b6d9c60dfbd477356f5c3a5fab4d6",
+      "original_bytes": 4804,
+      "original_sha256": "17a69ba23fbd7e937f7404d711d26e41f5b18d7fc4aa860a6b575d367927cfce",
+      "sha256": "17a69ba23fbd7e937f7404d711d26e41f5b18d7fc4aa860a6b575d367927cfce",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/paper-writer/references/evidence-discipline.md",
+      "bundle_path": "skills/paper-writer/references/evidence-discipline.md",
+      "original_git_blob_sha1": "ab944f8e40c87adf07dfffb5ecca5118127a58ed",
+      "original_bytes": 7869,
+      "original_sha256": "37dfcc3452f1d768d3d41329bfb103292b0015ccab146d41672176ca69df3edc",
+      "sha256": "37dfcc3452f1d768d3d41329bfb103292b0015ccab146d41672176ca69df3edc",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/paper-writer/references/prose-delivery.md",
+      "bundle_path": "skills/paper-writer/references/prose-delivery.md",
+      "original_git_blob_sha1": "0c70a0d9b3d4134c5f233730d5e7527e32208bf5",
+      "original_bytes": 3027,
+      "original_sha256": "26ae7bbedea943d7b1d72b5af742ba0a039f120860e073c5abcb333466bec4b5",
+      "sha256": "26ae7bbedea943d7b1d72b5af742ba0a039f120860e073c5abcb333466bec4b5",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/paper-writer/references/section-conventions.md",
+      "bundle_path": "skills/paper-writer/references/section-conventions.md",
+      "original_git_blob_sha1": "f690053dc416895f89464682eaab6fb9c59d808d",
+      "original_bytes": 4384,
+      "original_sha256": "810700351410427dddd924e9bf7fcc462027a447ebe81f843df96c39057a7a96",
+      "sha256": "810700351410427dddd924e9bf7fcc462027a447ebe81f843df96c39057a7a96",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/paper-writer/references/section-guidance.md",
+      "bundle_path": "skills/paper-writer/references/section-guidance.md",
+      "original_git_blob_sha1": "cdb8a28354ad989bb7fa2d8122b0ceaa40623ba4",
+      "original_bytes": 4912,
+      "original_sha256": "0a81a147c167a7a5adf4a2ea526807f561895eb55507f4489aa1d4385908beda",
+      "sha256": "0a81a147c167a7a5adf4a2ea526807f561895eb55507f4489aa1d4385908beda",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/paper-writer/references/verification-checklist.md",
+      "bundle_path": "skills/paper-writer/references/verification-checklist.md",
+      "original_git_blob_sha1": "faa50ae2a5846063dce9c34a87e1222ceccdd2ec",
+      "original_bytes": 5166,
+      "original_sha256": "474d8772cadd92994f6d7591cd0cb54baec59a6f7257557379f7830b24d73fdb",
+      "sha256": "474d8772cadd92994f6d7591cd0cb54baec59a6f7257557379f7830b24d73fdb",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/paper-writer/references/verification-ladder.md",
+      "bundle_path": "skills/paper-writer/references/verification-ladder.md",
+      "original_git_blob_sha1": "67e97107513917211605313f71d6ce2263b34b4a",
+      "original_bytes": 6893,
+      "original_sha256": "3702c85b12da5db87c2b49359ad2f632e08fab7880a498e4e4e1b5af581f3aff",
+      "sha256": "3702c85b12da5db87c2b49359ad2f632e08fab7880a498e4e4e1b5af581f3aff",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/pre-submission-reviewer/SKILL.md",
+      "bundle_path": "skills/pre-submission-reviewer/SKILL.md",
+      "original_git_blob_sha1": "79d2dffd743d69038eae4370a73941cd2743b31e",
+      "original_bytes": 12692,
+      "original_sha256": "58852d34be1e66ecf3425649dbe094f837207c2ebcf558b28a1e52882e4ae90e",
+      "sha256": "e3c7c21487fc2b72120e2093ff2f51c5bf534616c6972a98d90dd3f3e74acbdc",
+      "change": "maintainer section appended; exact upstream prefix preserved"
+    },
+    {
+      "upstream_path": "skills/pre-submission-reviewer/references/forbidden-patterns.md",
+      "bundle_path": "skills/pre-submission-reviewer/references/forbidden-patterns.md",
+      "original_git_blob_sha1": "121897a2543d63e4a57accd190d6f12f1a0aa279",
+      "original_bytes": 4801,
+      "original_sha256": "bfbe4161e42f39478d8477535c3a94d8cd1bb96f7e02c712fe3e7b8b88a2246c",
+      "sha256": "bfbe4161e42f39478d8477535c3a94d8cd1bb96f7e02c712fe3e7b8b88a2246c",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/pre-submission-reviewer/references/grammar-rules.md",
+      "bundle_path": "skills/pre-submission-reviewer/references/grammar-rules.md",
+      "original_git_blob_sha1": "caa399f117681f0035a3ed15f5a005248968f9e7",
+      "original_bytes": 4767,
+      "original_sha256": "dc18174e6d2237f2c0b298b43d5a86f16481c36144f4785b44042ef864ecfdf9",
+      "sha256": "dc18174e6d2237f2c0b298b43d5a86f16481c36144f4785b44042ef864ecfdf9",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/pre-submission-reviewer/references/latex-rules.md",
+      "bundle_path": "skills/pre-submission-reviewer/references/latex-rules.md",
+      "original_git_blob_sha1": "b98d3af9fc1b35ac54d384a6f97765db0ae37f99",
+      "original_bytes": 4439,
+      "original_sha256": "c231ec38506e7156d5106ac40f62c22b9ae15a34b1cc1e6a02b70666f7254dbf",
+      "sha256": "c231ec38506e7156d5106ac40f62c22b9ae15a34b1cc1e6a02b70666f7254dbf",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/pre-submission-reviewer/references/logic-and-structure.md",
+      "bundle_path": "skills/pre-submission-reviewer/references/logic-and-structure.md",
+      "original_git_blob_sha1": "f1980f164a58da2986e5ee1827f8ba4242a8836c",
+      "original_bytes": 4663,
+      "original_sha256": "9442f79abc4088bab06da13c362d0bffc760d1fd22379ae5cb3f144d3358abec",
+      "sha256": "9442f79abc4088bab06da13c362d0bffc760d1fd22379ae5cb3f144d3358abec",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/pre-submission-reviewer/references/section-guides.md",
+      "bundle_path": "skills/pre-submission-reviewer/references/section-guides.md",
+      "original_git_blob_sha1": "f4fb73eb202196af142a22fe2baf0d3af3fdf59b",
+      "original_bytes": 5334,
+      "original_sha256": "16201aaa845ed7fafcc676ec9d36c084d31f0494bba7a53ff649912ba5fc71f6",
+      "sha256": "16201aaa845ed7fafcc676ec9d36c084d31f0494bba7a53ff649912ba5fc71f6",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/tech-paper-template/SKILL.md",
+      "bundle_path": "skills/tech-paper-template/SKILL.md",
+      "original_git_blob_sha1": "be8ca4f203db1814e3278f6a6ee97acea83c2cde",
+      "original_bytes": 6981,
+      "original_sha256": "b81a571d96b9a49f137e2ca310e78a4e4ab370d5bd905bfb847b929edab5aa46",
+      "sha256": "58c68c2794b561271fb6347053998086517b836877094ed7236b17ca2bf9ee01",
+      "change": "maintainer section appended; exact upstream prefix preserved"
+    },
+    {
+      "upstream_path": "skills/tech-paper-template/references/consistency-checks.md",
+      "bundle_path": "skills/tech-paper-template/references/consistency-checks.md",
+      "original_git_blob_sha1": "2d4f3d3b8572dcb7d74c3dc1b82dc5824b63f0dc",
+      "original_bytes": 5632,
+      "original_sha256": "887dc40aaee06f64c347794633135a3f99b3b7f68f47917bc4061134c7ff1bc3",
+      "sha256": "887dc40aaee06f64c347794633135a3f99b3b7f68f47917bc4061134c7ff1bc3",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/tech-paper-template/references/paper-types.md",
+      "bundle_path": "skills/tech-paper-template/references/paper-types.md",
+      "original_git_blob_sha1": "e9c27d271a54ed81cf8427ea5dfb1445cb6d07ff",
+      "original_bytes": 4853,
+      "original_sha256": "879c44111cb4c5724ba0bbaec0d691ac142f41244731e1f1c779a14bd4360ff4",
+      "sha256": "879c44111cb4c5724ba0bbaec0d691ac142f41244731e1f1c779a14bd4360ff4",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/tech-paper-template/references/thinking-template.md",
+      "bundle_path": "skills/tech-paper-template/references/thinking-template.md",
+      "original_git_blob_sha1": "3cd0f7321bb856df3c398b3fcdcc6fa3a008e1e7",
+      "original_bytes": 5487,
+      "original_sha256": "2954ed9e9fa82136707d85348ccd0a232a55a236edb25811b23ae1ab75d6e86b",
+      "sha256": "2954ed9e9fa82136707d85348ccd0a232a55a236edb25811b23ae1ab75d6e86b",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/tech-paper-template/references/worked-examples.md",
+      "bundle_path": "skills/tech-paper-template/references/worked-examples.md",
+      "original_git_blob_sha1": "88e1dc95eb8325a0ecded3cc4a7857c8e0de72d1",
+      "original_bytes": 5972,
+      "original_sha256": "16be6315756c6a599f1d82711b5a1dd8701759913f6be9a3ebcf5ec786b00768",
+      "sha256": "16be6315756c6a599f1d82711b5a1dd8701759913f6be9a3ebcf5ec786b00768",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/vibe-research-workflow/SKILL.md",
+      "bundle_path": "skills/vibe-research-workflow/SKILL.md",
+      "original_git_blob_sha1": "a73029a4fbc2975984224fa42b634438670ed9e7",
+      "original_bytes": 7455,
+      "original_sha256": "acc9b4fa42789e1578175010d18800dbd19b5f65c5c354c3e36616af7ab45956",
+      "sha256": "f1e2fce90231478c8c09525e4fa11893e2996c4382aaf2a693ce24a2e2da3b5b",
+      "change": "maintainer section appended; exact upstream prefix preserved"
+    },
+    {
+      "upstream_path": "skills/vibe-research-workflow/references/behavior-guidelines.md",
+      "bundle_path": "skills/vibe-research-workflow/references/behavior-guidelines.md",
+      "original_git_blob_sha1": "f9783b7d6b8e84faccfae8be7f4936db9da7f944",
+      "original_bytes": 5185,
+      "original_sha256": "889c169fd7ee9dbcf8a4f93ffa29b73dacb36563ea862d9ab360b3c49b2f5d16",
+      "sha256": "889c169fd7ee9dbcf8a4f93ffa29b73dacb36563ea862d9ab360b3c49b2f5d16",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/vibe-research-workflow/references/tool-selection.md",
+      "bundle_path": "skills/vibe-research-workflow/references/tool-selection.md",
+      "original_git_blob_sha1": "3cacee2bbf87e6a2d6ef7ab63982d0f96b6607e3",
+      "original_bytes": 4694,
+      "original_sha256": "a78d761f540815dff6c4941ba20a3e70e89471b2a76cd2573a0f8167d3f75227",
+      "sha256": "a78d761f540815dff6c4941ba20a3e70e89471b2a76cd2573a0f8167d3f75227",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/vibe-research-workflow/references/vibe-coding.md",
+      "bundle_path": "skills/vibe-research-workflow/references/vibe-coding.md",
+      "original_git_blob_sha1": "74d9ae6cdc56cc4977179a0ef48a0cf0c2ed99e5",
+      "original_bytes": 4586,
+      "original_sha256": "0e09e54c3a129f47f93898a40e63174e1953d6d877dc1cf7e8ae2e86a6300f57",
+      "sha256": "0e09e54c3a129f47f93898a40e63174e1953d6d877dc1cf7e8ae2e86a6300f57",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/vibe-research-workflow/references/vibe-figure.md",
+      "bundle_path": "skills/vibe-research-workflow/references/vibe-figure.md",
+      "original_git_blob_sha1": "5043b450abf800b601afa291e5cb4b6c5c01e2f9",
+      "original_bytes": 4159,
+      "original_sha256": "3fd732937d88e1755b71949bfdfe75d433ec328af10ef848de2e217e7f9be14a",
+      "sha256": "3fd732937d88e1755b71949bfdfe75d433ec328af10ef848de2e217e7f9be14a",
+      "change": "unchanged"
+    },
+    {
+      "upstream_path": "skills/vibe-research-workflow/references/vibe-writing.md",
+      "bundle_path": "skills/vibe-research-workflow/references/vibe-writing.md",
+      "original_git_blob_sha1": "e0edb6c85274ad93d9426b1ce9c624b5b994722e",
+      "original_bytes": 6762,
+      "original_sha256": "cfab973c626fc33e53b30485e539ba081559ce38029247f27b57872131a761c7",
+      "sha256": "cfab973c626fc33e53b30485e539ba081559ce38029247f27b57872131a761c7",
+      "change": "unchanged"
+    }
+  ],
+  "maintainer": "Beyondstand",
+  "tutorial": "https://beyondstand.github.io/academic-harness/",
+  "install": "https://github.com/Beyondstand/academic-harness/blob/main/agent/INSTALL.md"
+}

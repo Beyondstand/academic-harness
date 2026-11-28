@@ -1,0 +1,251 @@
+{
+  "case": "T01 合成单弹簧验收",
+  "alpha": 0.5,
+  "pressure_absolute_tolerance": 1e-06,
+  "alpha_absolute_tolerance": 1e-07,
+  "baseline": [
+    {
+      "y_mm": -200,
+      "diameter_m": 1,
+      "p_kN_per_m": -66.66666666666667
+    },
+    {
+      "y_mm": -100,
+      "diameter_m": 1,
+      "p_kN_per_m": -50.0
+    },
+    {
+      "y_mm": -50,
+      "diameter_m": 1,
+      "p_kN_per_m": -33.333333333333336
+    },
+    {
+      "y_mm": -25,
+      "diameter_m": 1,
+      "p_kN_per_m": -20.0
+    },
+    {
+      "y_mm": 0,
+      "diameter_m": 1,
+      "p_kN_per_m": 0.0
+    },
+    {
+      "y_mm": 25,
+      "diameter_m": 1,
+      "p_kN_per_m": 20.0
+    },
+    {
+      "y_mm": 50,
+      "diameter_m": 1,
+      "p_kN_per_m": 33.333333333333336
+    },
+    {
+      "y_mm": 100,
+      "diameter_m": 1,
+      "p_kN_per_m": 50.0
+    },
+    {
+      "y_mm": 200,
+      "diameter_m": 1,
+      "p_kN_per_m": 66.66666666666667
+    }
+  ],
+  "holdout": [
+    {
+      "y_mm": -200,
+      "diameter_m": 2,
+      "p_kN_per_m": -85.71428571428571
+    },
+    {
+      "y_mm": -120,
+      "diameter_m": 2,
+      "p_kN_per_m": -66.66666666666667
+    },
+    {
+      "y_mm": -40,
+      "diameter_m": 2,
+      "p_kN_per_m": -31.57894736842105
+    },
+    {
+      "y_mm": 0,
+      "diameter_m": 2,
+      "p_kN_per_m": 0.0
+    },
+    {
+      "y_mm": 40,
+      "diameter_m": 2,
+      "p_kN_per_m": 31.57894736842105
+    },
+    {
+      "y_mm": 120,
+      "diameter_m": 2,
+      "p_kN_per_m": 66.66666666666667
+    },
+    {
+      "y_mm": 200,
+      "diameter_m": 2,
+      "p_kN_per_m": 85.71428571428571
+    }
+  ],
+  "additional_points": [
+    {
+      "y_mm": -175,
+      "diameter_m": 1,
+      "p_kN_per_m": -63.63636363636363
+    },
+    {
+      "y_mm": -75,
+      "diameter_m": 1,
+      "p_kN_per_m": -42.857142857142854
+    },
+    {
+      "y_mm": -10,
+      "diameter_m": 1,
+      "p_kN_per_m": -9.090909090909092
+    },
+    {
+      "y_mm": 0,
+      "diameter_m": 1,
+      "p_kN_per_m": 0.0
+    },
+    {
+      "y_mm": 10,
+      "diameter_m": 1,
+      "p_kN_per_m": 9.090909090909092
+    },
+    {
+      "y_mm": 75,
+      "diameter_m": 1,
+      "p_kN_per_m": 42.857142857142854
+    },
+    {
+      "y_mm": 175,
+      "diameter_m": 1,
+      "p_kN_per_m": 63.63636363636363
+    },
+    {
+      "y_mm": -175,
+      "diameter_m": 1.5,
+      "p_kN_per_m": -72.91666666666667
+    },
+    {
+      "y_mm": -75,
+      "diameter_m": 1.5,
+      "p_kN_per_m": -46.875
+    },
+    {
+      "y_mm": -10,
+      "diameter_m": 1.5,
+      "p_kN_per_m": -9.25925925925926
+    },
+    {
+      "y_mm": 0,
+      "diameter_m": 1.5,
+      "p_kN_per_m": 0.0
+    },
+    {
+      "y_mm": 10,
+      "diameter_m": 1.5,
+      "p_kN_per_m": 9.25925925925926
+    },
+    {
+      "y_mm": 75,
+      "diameter_m": 1.5,
+      "p_kN_per_m": 46.875
+    },
+    {
+      "y_mm": 175,
+      "diameter_m": 1.5,
+      "p_kN_per_m": 72.91666666666667
+    },
+    {
+      "y_mm": -175,
+      "diameter_m": 2,
+      "p_kN_per_m": -80.76923076923077
+    },
+    {
+      "y_mm": -75,
+      "diameter_m": 2,
+      "p_kN_per_m": -50.0
+    },
+    {
+      "y_mm": -10,
+      "diameter_m": 2,
+      "p_kN_per_m": -9.375
+    },
+    {
+      "y_mm": 0,
+      "diameter_m": 2,
+      "p_kN_per_m": 0.0
+    },
+    {
+      "y_mm": 10,
+      "diameter_m": 2,
+      "p_kN_per_m": 9.375
+    },
+    {
+      "y_mm": 75,
+      "diameter_m": 2,
+      "p_kN_per_m": 50.0
+    },
+    {
+      "y_mm": 175,
+      "diameter_m": 2,
+      "p_kN_per_m": 80.76923076923077
+    },
+    {
+      "y_mm": -175,
+      "diameter_m": 3,
+      "p_kN_per_m": -93.33333333333333
+    },
+    {
+      "y_mm": -75,
+      "diameter_m": 3,
+      "p_kN_per_m": -54.54545454545455
+    },
+    {
+      "y_mm": -10,
+      "diameter_m": 3,
+      "p_kN_per_m": -9.523809523809524
+    },
+    {
+      "y_mm": 0,
+      "diameter_m": 3,
+      "p_kN_per_m": 0.0
+    },
+    {
+      "y_mm": 10,
+      "diameter_m": 3,
+      "p_kN_per_m": 9.523809523809524
+    },
+    {
+      "y_mm": 75,
+      "diameter_m": 3,
+      "p_kN_per_m": 54.54545454545455
+    },
+    {
+      "y_mm": 175,
+      "diameter_m": 3,
+      "p_kN_per_m": 93.33333333333333
+    }
+  ],
+  "alternate_alpha": 0.8,
+  "alternate_training": [
+    {
+      "y_mm": 20,
+      "diameter_m": 2,
+      "p_kN_per_m": 18.0
+    },
+    {
+      "y_mm": 60,
+      "diameter_m": 2,
+      "p_kN_per_m": 45.0
+    },
+    {
+      "y_mm": 100,
+      "diameter_m": 2,
+      "p_kN_per_m": 64.28571428571429
+    }
+  ],
+  "source_sha256": "15ece4c63dd7323fbf58d91c223fd0b03171c18a89f552e8b6e57f96c71fd782"
+}

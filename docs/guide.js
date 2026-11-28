@@ -43,3 +43,24 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '-12% 0px -65% 0px' });
   document.querySelectorAll('.doc-section').forEach(section => observer.observe(section));
 }
+
+document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
+  const target = document.getElementById(button.dataset.copy);
+  const status = document.getElementById('agent-copy-status');
+  if (!target || !status) return;
+  const text = target.textContent.trim();
+  try {
+    if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
+    else {
+      const range = document.createRange(); range.selectNodeContents(target);
+      const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
+      if (!document.execCommand('copy')) throw new Error('copy unavailable');
+      selection.removeAllRanges();
+    }
+    status.textContent = '提示词已复制。请发送给你的 Agent，由它按当前平台能力执行。';
+  } catch {
+    const range = document.createRange(); range.selectNodeContents(target);
+    const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
+    status.textContent = '浏览器未允许自动复制，已选中提示词；请按 Ctrl+C 或长按复制。';
+  }
+}));

@@ -7,3 +7,6 @@
 *.ttf binary
 software/static/vendor/** -text -whitespace
 software/notices/** -text -whitespace
+
+# Preserve upstream skill prefixes and the published bootstrap checksum.
+agent/** -text -whitespace
